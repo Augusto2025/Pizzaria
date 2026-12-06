@@ -367,24 +367,11 @@
                         <p class="download-card__note">Requer .NET 11 Runtime (incluido no instalador). PostgreSQL local ou remoto configuravel.</p>
                     </article>
                 </div>
-                <div class="download__coming-soon">
-                    <div class="coming-soon__card">
-                        <div class="coming-soon__icon" aria-hidden="true">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/></svg>
-                        </div>
-                        <h3>Em desenvolvimento</h3>
-                        <p>Os binarios de producao serao publicados apos:</p>
-                        <ul>
-                            <li>Testes de integracao completos</li>
-                            <li>Builds assinados (code signing)</li>
-                            <li>Documentacao de instalacao</li>
-                            <li>Aprovacao nas lojas de aplicativos</li>
-                        </ul>
-                        <button class="btn btn--outline" id="notify-btn">
-                            <span class="btn__icon" aria-hidden="true"></span>
-                            Me avise quando estiver pronto
-                        </button>
-                    </div>
+                <div class="download__notify">
+                    <button class="btn btn--outline" id="notify-btn">
+                        <span class="btn__icon" aria-hidden="true"></span>
+                        Me avise quando estiver pronto
+                    </button>
                 </div>
             </div>
         </section>
@@ -486,43 +473,41 @@
                         </a>
                     </div>
                 </div>
-                <nav class="footer__nav">
-                    <div class="footer__nav-column">
-                        <h4 class="footer__nav-title">Produto</h4>
-                        <ul>
-                            <li><a href="#features">Funcionalidades</a></li>
-                            <li><a href="#platforms">Plataformas</a></li>
-                            <li><a href="#download">Download</a></li>
-                            <li><a href="#tech">Tecnologias</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer__nav-column">
-                        <h4 class="footer__nav-title">Empresa</h4>
-                        <ul>
-                            <li><a href="#">Sobre nos</a></li>
-                            <li><a href="#">Blog</a></li>
-                            <li><a href="#">Carreiras</a></li>
-                            <li><a href="#">Imprensa</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer__nav-column">
-                        <h4 class="footer__nav-title">Suporte</h4>
-                        <ul>
-                            <li><a href="#">Documentacao</a></li>
-                            <li><a href="#">FAQ</a></li>
-                            <li><a href="#">Status do sistema</a></li>
-                            <li><a href="#">Contato</a></li>
-                        </ul>
-                    </div>
-                    <div class="footer__nav-column">
-                        <h4 class="footer__nav-title">Legal</h4>
-                        <ul>
-                            <li><a href="#">Privacidade</a></li>
-                            <li><a href="#">Termos de uso</a></li>
-                            <li><a href="#">Cookies</a></li>
-                            <li><a href="#">Licencas</a></li>
-                        </ul>
-                    </div>
+                <nav class="footer__nav-column" aria-label="Produto">
+                    <h4 class="footer__nav-title">Produto</h4>
+                    <ul>
+                        <li><a href="#features">Funcionalidades</a></li>
+                        <li><a href="#platforms">Plataformas</a></li>
+                        <li><a href="#download">Download</a></li>
+                        <li><a href="#tech">Tecnologias</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer__nav-column" aria-label="Empresa">
+                    <h4 class="footer__nav-title">Empresa</h4>
+                    <ul>
+                        <li><a href="#">Sobre nos</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Carreiras</a></li>
+                        <li><a href="#">Imprensa</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer__nav-column" aria-label="Suporte">
+                    <h4 class="footer__nav-title">Suporte</h4>
+                    <ul>
+                        <li><a href="#">Documentacao</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Status do sistema</a></li>
+                        <li><a href="#">Contato</a></li>
+                    </ul>
+                </nav>
+                <nav class="footer__nav-column" aria-label="Legal">
+                    <h4 class="footer__nav-title">Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacidade</a></li>
+                        <li><a href="#">Termos de uso</a></li>
+                        <li><a href="#">Cookies</a></li>
+                        <li><a href="#">Licencas</a></li>
+                    </ul>
                 </nav>
             </div>
             <div class="footer__bottom">

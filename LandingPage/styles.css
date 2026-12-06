@@ -1187,82 +1187,15 @@ html.dark-mode .download {
     line-height: 1.6;
 }
 
-/* Coming Soon */
-.download__coming-soon {
+/* Download Notify */
+.download__notify {
     display: flex;
     justify-content: center;
+    margin-top: var(--space-xl);
 }
 
-.coming-soon__card {
-    background: var(--color-primary-light);
-    border: 2px solid var(--color-primary);
-    border-radius: var(--radius-xl);
-    padding: var(--space-2xl);
-    text-align: center;
-    max-width: 500px;
-    width: 100%;
-    position: relative;
-    overflow: hidden;
-}
-
-.coming-soon__card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--gradient-primary);
-}
-
-.coming-soon__icon {
-    width: 64px;
-    height: 64px;
-    border-radius: var(--radius-full);
-    background: var(--gradient-primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    color: white;
-    margin: 0 auto var(--space-md);
-    box-shadow: var(--shadow-primary);
-    border: 3px solid var(--color-primary-light);
-}
-
-.coming-soon__card h3 {
-    font-size: var(--font-size-2xl);
-    margin-bottom: var(--space-md);
-}
-
-.coming-soon__card > p {
-    color: var(--color-text-secondary);
-    margin-bottom: var(--space-lg);
-}
-
-.coming-soon__card ul {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    margin-bottom: var(--space-xl);
-    text-align: left;
-    max-width: 300px;
-    margin-left: auto;
-    margin-right: auto;
-}
-
-.coming-soon__card li {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    font-size: var(--font-size-sm);
-    color: var(--color-text-secondary);
-}
-
-.coming-soon__card li::before {
-    content: '▸';
-    color: var(--color-primary);
-    font-weight: 700;
+.download__notify .btn {
+    min-width: 280px;
 }
 
 /* Tech Section */

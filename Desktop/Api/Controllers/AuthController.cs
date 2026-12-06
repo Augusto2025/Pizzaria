@@ -1,9 +1,13 @@
 namespace PizzariaDesktop.Api.Controllers;
 
+using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
+using System.Text;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using PizzariaDesktop.Api.DTOs;
 using PizzariaDesktop.Data;
 using PizzariaDesktop.Models;

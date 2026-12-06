@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using PizzariaDesktop.Api.DTOs;
 using PizzariaDesktop.Data;
 using PizzariaDesktop.Data.Entities;
+using PizzariaDesktop.Models;
 
 [ApiController]
 [Route("api/v1/orders")]
@@ -152,7 +153,7 @@ public class OrdersController : ControllerBase
                         UserId = userId,
                         ProductId = item.ProductId,
                         Quantity = item.Quantity,
-                        CustomizationsJson = item.CustomizationsJson,
+                        SelectedCustomizationsJson = item.CustomizationsJson,
                         Notes = item.Notes,
                         CreatedAt = DateTime.UtcNow
                     };
@@ -182,9 +183,9 @@ public class OrdersController : ControllerBase
                 address.Latitude, address.Longitude, address.IsDefault
             ),
             order.PaymentMethod,
-            order.Subtotal,
-            order.DeliveryFee,
-            order.Subtotal + order.DeliveryFee,
+            (decimal)order.Subtotal,
+            (decimal)order.DeliveryFee,
+            (decimal)(order.Subtotal + order.DeliveryFee),
             order.Notes,
             order.EstimatedDeliveryTime,
             order.Items.Select(oi => new OrderItemDto(
@@ -193,12 +194,12 @@ public class OrdersController : ControllerBase
                 oi.Product?.Name ?? "Produto",
                 oi.Product?.ImageUrl ?? "",
                 oi.Quantity,
-                oi.UnitPrice,
+                (decimal)oi.UnitPrice,
                 oi.CustomizationsJson != null
                     ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(oi.CustomizationsJson) ?? new()
                     : new(),
                 oi.Notes,
-                oi.UnitPrice * oi.Quantity
+                (decimal)(oi.UnitPrice * oi.Quantity)
             )).ToList(),
             order.Timeline.Select(t => new StatusTimelineDto(
                 t.Id,

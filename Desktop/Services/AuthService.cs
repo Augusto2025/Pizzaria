@@ -7,7 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
 using PizzariaDesktop.Data.Repositories;
 using PizzariaDesktop.Models;
-using BCrypt.Net;
+using BCryptNet = BCrypt.Net.BCrypt;
 
 public interface IAuthService
 {
@@ -99,7 +99,7 @@ public class AuthService : IAuthService
 
         try
         {
-            var passwordHash = BCrypt.HashPassword(password, workFactor: 12);
+            var passwordHash = BCryptNet.HashPassword(password, workFactor: 12);
             Console.WriteLine($"Password hashed successfully");
 
             var user = new User

@@ -8,8 +8,9 @@ using Microsoft.EntityFrameworkCore;
 using PizzariaDesktop.Api.DTOs;
 using PizzariaDesktop.Data;
 using PizzariaDesktop.Data.Entities;
+using PizzariaDesktop.Models;
 using PizzariaDesktop.Services;
-using BCrypt.Net;
+using BCryptNet = BCrypt.Net.BCrypt;
 
 [ApiController]
 [Route("api/v1/profile")]
@@ -68,13 +69,22 @@ public class ProfileController : ControllerBase
         }
     }
 
-    public record UpdateProfileRequest(
-        [MaxLength(100)] string? Name,
-        [MaxLength(20)] string? Phone,
-        string? CurrentPassword,
-        [MinLength(6)] string? NewPassword,
-        [Compare("NewPassword")] string? ConfirmNewPassword
-    );
+    public class UpdateProfileRequest
+    {
+        [MaxLength(100)]
+        public string? Name { get; set; }
+
+        [MaxLength(20)]
+        public string? Phone { get; set; }
+
+        public string? CurrentPassword { get; set; }
+
+        [MinLength(6)]
+        public string? NewPassword { get; set; }
+
+        [Compare("NewPassword", ErrorMessage = "As senhas não conferem")]
+        public string? ConfirmNewPassword { get; set; }
+    }
 
     [HttpPut]
     public async Task<ActionResult<UserDto>> UpdateProfile([FromBody] UpdateProfileRequest request)
@@ -113,12 +123,12 @@ public class ProfileController : ControllerBase
                 }
 
                 // Verify current password
-                if (!BCrypt.Net.BCrypt.Verify(request.CurrentPassword, user.PasswordHash))
+                if (!BCryptNet.Verify(request.CurrentPassword, user.PasswordHash))
                 {
                     return BadRequest("Senha atual incorreta");
                 }
 
-                user.PasswordHash = BCrypt.Net.BCrypt.HashPassword(request.NewPassword);
+                user.PasswordHash = BCryptNet.HashPassword(request.NewPassword);
             }
 
             await _dbContext.SaveChangesAsync();

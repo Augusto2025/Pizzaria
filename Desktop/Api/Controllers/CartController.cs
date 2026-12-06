@@ -47,7 +47,7 @@ public class CartController : ControllerBase
                 ci.Product.Name,
                 ci.Product.Description,
                 ci.Product.ImageUrl,
-                ci.Product.Price,
+                (decimal)ci.Product.Price,
                 ci.Quantity,
                 ci.SelectedCustomizationsJson != null
                     ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(ci.SelectedCustomizationsJson) ?? new()
@@ -68,7 +68,7 @@ public class CartController : ControllerBase
     }
 
     [HttpPost("items")]
-    public async Task<ActionResult<CartItemDto>> AddToCart([FromBody] AddToCartRequest request)
+    public async Task<ActionResult<CartDto>> AddToCart([FromBody] AddToCartRequest request)
     {
         try
         {
@@ -233,7 +233,7 @@ public class CartController : ControllerBase
             var estimatedDelivery = now.AddMinutes(maxPrepTime + 15);
 
             var subtotal = cartItems.Sum(ci => ci.Product.Price * ci.Quantity);
-            var deliveryFee = 5.00m;
+            var deliveryFee = 5.00;
 
             var order = new OrderEntity
             {
@@ -341,9 +341,9 @@ public class CartController : ControllerBase
                 address.Latitude, address.Longitude, address.IsDefault
             ),
             order.PaymentMethod,
-            order.Subtotal,
-            order.DeliveryFee,
-            order.Subtotal + order.DeliveryFee,
+            (decimal)order.Subtotal,
+            (decimal)order.DeliveryFee,
+            (decimal)(order.Subtotal + order.DeliveryFee),
             order.Notes,
             order.EstimatedDeliveryTime,
             order.Items.Select(oi => new OrderItemDto(
@@ -352,12 +352,12 @@ public class CartController : ControllerBase
                 oi.Product?.Name ?? "Produto",
                 oi.Product?.ImageUrl ?? "",
                 oi.Quantity,
-                oi.UnitPrice,
+                (decimal)oi.UnitPrice,
                 oi.CustomizationsJson != null
                     ? System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>(oi.CustomizationsJson) ?? new()
                     : new(),
                 oi.Notes,
-                oi.UnitPrice * oi.Quantity
+                (decimal)(oi.UnitPrice * oi.Quantity)
             )).ToList(),
             order.Timeline.Select(t => new StatusTimelineDto(
                 t.Id,

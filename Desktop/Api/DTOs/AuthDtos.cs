@@ -2,18 +2,39 @@ namespace PizzariaDesktop.Api.DTOs;
 
 using System.ComponentModel.DataAnnotations;
 
-public record LoginRequest(
-    [Required][EmailAddress] string Email,
-    [Required][MinLength(6)] string Password
-);
+public class LoginRequest
+{
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
 
-public record RegisterRequest(
-    [Required][MinLength(2)] string Name,
-    [Required][EmailAddress] string Email,
-    [Required][Phone] string Phone,
-    [Required][MinLength(6)] string Password,
-    [Required][Compare("Password")] string ConfirmPassword
-);
+    [Required]
+    [MinLength(6)]
+    public string Password { get; set; } = string.Empty;
+}
+
+public class RegisterRequest
+{
+    [Required]
+    [MinLength(2)]
+    public string Name { get; set; } = string.Empty;
+
+    [Required]
+    [EmailAddress]
+    public string Email { get; set; } = string.Empty;
+
+    [Required]
+    [Phone]
+    public string Phone { get; set; } = string.Empty;
+
+    [Required]
+    [MinLength(6)]
+    public string Password { get; set; } = string.Empty;
+
+    [Required]
+    [Compare("Password", ErrorMessage = "As senhas não conferem")]
+    public string ConfirmPassword { get; set; } = string.Empty;
+}
 
 public record AuthResponse(
     bool Success,

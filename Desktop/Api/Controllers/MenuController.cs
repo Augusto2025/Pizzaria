@@ -31,7 +31,7 @@ public class MenuController : ControllerBase
 
             var products = await _dbContext.Products
                 .Include(p => p.Category)
-                .Include(p => p.CustomizationOptions.OrderBy(co => co.SortOrder))
+                .Include(p => p.Customizations.OrderBy(co => co.SortOrder))
                     .ThenInclude(co => co.Choices.OrderBy(c => c.SortOrder))
                 .Where(p => p.IsAvailable)
                 .Select(p => new ProductDto(
@@ -39,20 +39,20 @@ public class MenuController : ControllerBase
                     p.Name,
                     p.Description,
                     p.ImageUrl,
-                    p.Price,
+                    (decimal)p.Price,
                     p.CategoryId,
                     p.Category.Name,
                     p.Category.DisplayName,
                     p.PrepTimeMinutes,
                     p.IsAvailable,
-                    p.CustomizationOptions.Select(co => new CustomizationOptionDto(
+                    p.Customizations.Select(co => new CustomizationOptionDto(
                         co.Id,
                         co.Name,
                         co.IsRequired,
                         co.AllowMultiple,
                         co.SortOrder,
                         co.Choices.Select(c => new CustomizationChoiceDto(
-                            c.Id, c.Name, c.AdditionalPrice, c.SortOrder)).ToList()
+                            c.Id, c.Name, (decimal)c.AdditionalPrice, c.SortOrder)).ToList()
                     )).ToList()
                 ))
                 .ToListAsync();
@@ -90,7 +90,7 @@ public class MenuController : ControllerBase
         {
             var query = _dbContext.Products
                 .Include(p => p.Category)
-                .Include(p => p.CustomizationOptions.OrderBy(co => co.SortOrder))
+                .Include(p => p.Customizations.OrderBy(co => co.SortOrder))
                     .ThenInclude(co => co.Choices.OrderBy(c => c.SortOrder))
                 .Where(p => p.IsAvailable);
 
@@ -105,20 +105,20 @@ public class MenuController : ControllerBase
                     p.Name,
                     p.Description,
                     p.ImageUrl,
-                    p.Price,
+                    (decimal)p.Price,
                     p.CategoryId,
                     p.Category.Name,
                     p.Category.DisplayName,
                     p.PrepTimeMinutes,
                     p.IsAvailable,
-                    p.CustomizationOptions.Select(co => new CustomizationOptionDto(
+                    p.Customizations.Select(co => new CustomizationOptionDto(
                         co.Id,
                         co.Name,
                         co.IsRequired,
                         co.AllowMultiple,
                         co.SortOrder,
                         co.Choices.Select(c => new CustomizationChoiceDto(
-                            c.Id, c.Name, c.AdditionalPrice, c.SortOrder)).ToList()
+                            c.Id, c.Name, (decimal)c.AdditionalPrice, c.SortOrder)).ToList()
                     )).ToList()
                 ))
                 .ToListAsync();
@@ -138,7 +138,7 @@ public class MenuController : ControllerBase
         {
             var product = await _dbContext.Products
                 .Include(p => p.Category)
-                .Include(p => p.CustomizationOptions.OrderBy(co => co.SortOrder))
+                .Include(p => p.Customizations.OrderBy(co => co.SortOrder))
                     .ThenInclude(co => co.Choices.OrderBy(c => c.SortOrder))
                 .FirstOrDefaultAsync(p => p.Id == id && p.IsAvailable);
 
@@ -152,20 +152,20 @@ public class MenuController : ControllerBase
                 product.Name,
                 product.Description,
                 product.ImageUrl,
-                product.Price,
+                (decimal)product.Price,
                 product.CategoryId,
                 product.Category.Name,
                 product.Category.DisplayName,
                 product.PrepTimeMinutes,
                 product.IsAvailable,
-                product.CustomizationOptions.Select(co => new CustomizationOptionDto(
+                product.Customizations.Select(co => new CustomizationOptionDto(
                     co.Id,
                     co.Name,
                     co.IsRequired,
                     co.AllowMultiple,
                     co.SortOrder,
                     co.Choices.Select(c => new CustomizationChoiceDto(
-                        c.Id, c.Name, c.AdditionalPrice, c.SortOrder)).ToList()
+                        c.Id, c.Name, (decimal)c.AdditionalPrice, c.SortOrder)).ToList()
                 )).ToList()
             );
 

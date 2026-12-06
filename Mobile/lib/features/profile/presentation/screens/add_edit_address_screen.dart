@@ -45,7 +45,7 @@ class _AddEditAddressScreenState extends ConsumerState<AddEditAddressScreen> {
 
   Future<void> _loadAddress() async {
     final address = await ref.read(addressProvider(widget.addressId!).future);
-    if (address != null && mounted) {
+    if (mounted) {
       setState(() {
         _labelController.text = address.label;
         _streetController.text = address.street;

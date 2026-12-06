@@ -381,7 +381,7 @@ Widget _buildCartSkeleton() {
 class _SummarySkeletonRow extends StatelessWidget {
   final bool isTotal;
 
-  const _SummarySkeletonRow({super.key, this.isTotal = false});
+  const _SummarySkeletonRow({this.isTotal = false});
 
   @override
   Widget build(BuildContext context) {

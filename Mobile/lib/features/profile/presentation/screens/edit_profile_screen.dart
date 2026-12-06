@@ -26,7 +26,7 @@ class _PhoneNumberFormatter extends TextInputFormatter {
 
     // Aplica máscara
     String formatted = '';
-    if (digits.length >= 1) {
+    if (digits.isNotEmpty) {
       formatted = '(${digits.substring(0, digits.length.clamp(0, 2))}';
     }
     if (digits.length >= 2) {

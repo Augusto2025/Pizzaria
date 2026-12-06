@@ -240,7 +240,7 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> with Sing
 
   String? _getTimelineNote(OrderDto order, int statusValue) {
     final timelineEntry = order.timeline.where((t) => t.status.value == statusValue).firstOrNull;
-    return (timelineEntry?.note != null && timelineEntry!.note!.isNotEmpty) ? timelineEntry.note : null;
+    return (timelineEntry?.note != null && timelineEntry!.note.isNotEmpty) ? timelineEntry.note : null;
   }
 
   Widget _buildTimelineNoteForStatus(OrderDto order, int statusValue) {
@@ -887,12 +887,12 @@ class _OrderItemRow extends StatelessWidget {
                             color: AppColors.textSecondary,
                           ),
                     ),
-                    if (item.customizations != null && item.customizations!.isNotEmpty) ...[
+                    if (item.customizations.isNotEmpty) ...[
                       const SizedBox(height: 8),
                       Wrap(
                         spacing: 6,
                         runSpacing: 4,
-                        children: item.customizations!.entries.map((entry) {
+                        children: item.customizations.entries.map((entry) {
                           return Container(
                             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                             decoration: BoxDecoration(

@@ -22,7 +22,7 @@ final productsByCategoryProvider = Provider.family<List<ProductDto>, String>((re
   return menuAsync.when(
     data: (menu) => menu.products.where((p) => p.categoryDisplayName.toLowerCase() == categoryName.toLowerCase()).toList(),
     loading: () => [],
-    error: (_, __) => [],
+    error: (_, _) => [],
   );
 });
 

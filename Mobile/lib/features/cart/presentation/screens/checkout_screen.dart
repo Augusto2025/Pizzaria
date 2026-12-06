@@ -515,7 +515,6 @@ class _SummaryRow extends StatelessWidget {
   final bool isTotal;
 
   const _SummaryRow({
-    super.key,
     required this.label,
     required this.value,
     this.isTotal = false,

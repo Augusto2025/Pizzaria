@@ -78,6 +78,6 @@ final cartItemCountProvider = Provider<int>((ref) {
   return cartAsync.when(
     data: (cart) => cart.items.fold(0, (sum, item) => sum + item.quantity),
     loading: () => 0,
-    error: (_, __) => 0,
+    error: (_, _) => 0,
   );
 });

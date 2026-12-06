@@ -42,14 +42,15 @@ Depois acesse: http://localhost:8080
 
 ### 🎨 Design & UX
 - **Mobile-first** responsivo (breakpoints: 480px, 768px, 1024px)
-- **Dark mode** automático (prefers-color-scheme)
+- **Dark mode** manual (toggle no nav, persistido no localStorage)
 - **Animações suaves** com IntersectionObserver
 - **Reduced motion** respeitado (prefers-reduced-motion)
 - **Acessibilidade** (ARIA, focus-visible, semântico)
 - **Performance** (CSS otimizado, JS modular, lazy load ready)
+- **Paleta branco/laranja** consistente com os apps mobile e desktop
 
 ### 📱 Seções da Página
-1. **Hero** - Apresentação principal com mockups de dispositivos animados
+1. **Hero** - Apresentação principal com cards ilustrativos animados (Mobile, Desktop, API)
 2. **Funcionalidades** - 6 cards com features detalhadas
 3. **Plataformas** - Comparativo Mobile vs Desktop com stacks tecnológicas
 4. **Download** - Cards de download (placeholders) + área "Em desenvolvimento"
@@ -65,7 +66,7 @@ Depois acesse: http://localhost:8080
 - **Download buttons** com estados (disabled, toast notifications)
 - **QR Code modal** (placeholder para futuro)
 - **Notify button** com prompt de email
-- **Parallax sutil** no hero (respeita reduced motion)
+- **Parallax sutil** nos cards ilustrativos (respeita reduced motion)
 
 ## 🎯 Download Buttons - Status Atual
 
@@ -90,6 +91,8 @@ Edite `:root` em `styles.css`:
     --color-primary: #FF6B35;        /* Laranja principal */
     --color-primary-dark: #E85D2E;   /* Hover */
     --color-primary-light: #FFF0EB;  /* Backgrounds sutis */
+    --color-background: #FFFFFF;     /* Branco principal */
+    --color-surface: #F8F8F8;        /* Cinza claro sutil */
     /* ... mais variáveis */
 }
 ```
@@ -157,4 +160,4 @@ Parte do projeto **Pizzaria Delivery** - veja [LICENSE](../LICENSE) na raiz do r
 
 ---
 
-**Desenvolvido com** ❤️ **usando HTML5, CSS3 e JavaScript Vanilla (ES6+)**
+**Desenvolvido com** HTML5, CSS3 e JavaScript Vanilla (ES6+)

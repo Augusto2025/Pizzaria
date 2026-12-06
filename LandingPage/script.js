@@ -89,18 +89,17 @@
         if (!header) return;
 
         const handleScroll = throttle(() => {
+            const isDark = document.documentElement.classList.contains('dark-mode');
             if (window.scrollY > 20) {
                 header.style.boxShadow = 'var(--shadow-md)';
-                header.style.background = 'rgba(255, 255, 255, 0.95)';
+                header.style.background = isDark
+                    ? 'rgba(15, 15, 15, 0.95)'
+                    : 'rgba(255, 255, 255, 0.95)';
             } else {
                 header.style.boxShadow = 'none';
-                header.style.background = 'rgba(255, 255, 255, 0.9)';
-            }
-
-            @media (prefers-color-scheme: dark) {
-                header.style.background = window.scrollY > 20
-                    ? 'rgba(15, 15, 15, 0.95)'
-                    : 'rgba(15, 15, 15, 0.9)';
+                header.style.background = isDark
+                    ? 'rgba(15, 15, 15, 0.9)'
+                    : 'rgba(255, 255, 255, 0.9)';
             }
         }, 16);
 
@@ -132,6 +131,54 @@
                     history.pushState(null, '', targetId);
                 }
             });
+        });
+    }
+
+    // ========================================
+    // THEME TOGGLE (DARK/LIGHT MODE)
+    // ========================================
+
+    function initThemeToggle() {
+        const themeToggle = $('#theme-toggle');
+        if (!themeToggle) return;
+
+        // Check localStorage for saved theme preference
+        const savedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const shouldUseDark = savedTheme ? savedTheme === 'dark' : prefersDark;
+
+        // Apply initial theme
+        if (shouldUseDark) {
+            document.documentElement.classList.add('dark-mode');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            const isDark = document.documentElement.classList.toggle('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+
+            // Update header scroll effect immediately
+            const header = $('#header');
+            if (header && window.scrollY > 20) {
+                header.style.background = isDark
+                    ? 'rgba(15, 15, 15, 0.95)'
+                    : 'rgba(255, 255, 255, 0.95)';
+            } else if (header) {
+                header.style.background = isDark
+                    ? 'rgba(15, 15, 15, 0.9)'
+                    : 'rgba(255, 255, 255, 0.9)';
+            }
+        });
+
+        // Listen for system theme changes (only if user hasn't set a preference)
+        const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+        mediaQuery.addEventListener('change', (e) => {
+            if (!localStorage.getItem('theme')) {
+                if (e.matches) {
+                    document.documentElement.classList.add('dark-mode');
+                } else {
+                    document.documentElement.classList.remove('dark-mode');
+                }
+            }
         });
     }
 
@@ -304,7 +351,9 @@
                 </header>
                 <div class="qr-modal__body">
                     <div class="qr-modal__placeholder">
-                        <div class="qr-modal__qr-code" aria-label="QR Code placeholder"></div>
+                        <div class="qr-modal__qr-code" aria-label="QR Code placeholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="7" y="7" width="3" height="3"/><rect x="14" y="7" width="3" height="3"/><rect x="7" y="14" width="3" height="3"/></svg>
+                        </div>
                         <p class="qr-modal__text">QR Code será gerado quando o build estiver disponível</p>
                     </div>
                     <p class="qr-modal__note">
@@ -388,15 +437,14 @@
                     );
                     border-radius: var(--radius-md);
                     position: relative;
-                }
-                .qr-modal__qr-code::before {
-                    content: '📱';
-                    position: absolute;
-                    inset: 0;
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    font-size: 64px;
+                }
+                .qr-modal__qr-code svg {
+                    width: 64px;
+                    height: 64px;
+                    color: var(--color-text-muted);
                 }
                 .qr-modal__text {
                     font-size: var(--font-size-sm);
@@ -481,7 +529,7 @@
     }
 
     // ========================================
-    // PARALLAX EFFECT ON HERO
+    // PARALLAX EFFECT ON HERO (Subtle for illustration cards)
     // ========================================
 
     function initParallax() {
@@ -489,16 +537,16 @@
         if (prefersReducedMotion) return;
 
         const heroVisual = $('.hero__visual');
-        const devices = $$('.device');
-        if (!heroVisual || devices.length === 0) return;
+        const cards = $$('.illustration__card');
+        if (!heroVisual || cards.length === 0) return;
 
         const handleScroll = throttle(() => {
             const scrolled = window.scrollY;
-            const rate = scrolled * -0.15;
+            const rate = scrolled * -0.05;
 
-            devices.forEach((device, index) => {
+            cards.forEach((card, index) => {
                 const direction = index % 2 === 0 ? 1 : -1;
-                device.style.transform = `translateY(${rate * direction}px)`;
+                card.style.transform = `translateY(${rate * direction}px)`;
             });
         }, 16);
 
@@ -548,6 +596,7 @@
         // Initialize all modules
         initMobileNav();
         initHeaderScroll();
+        initThemeToggle();
         initSmoothScroll();
         initScrollAnimations();
         initDownloadButtons();
@@ -556,8 +605,8 @@
         initLazyLoad();
 
         // Log initialization
-        console.log('🍕 Pizzaria Delivery Landing Page initialized');
-        console.log('📱 Mobile & 🖥️ Desktop download buttons are placeholders');
+        console.log('Pizzaria Delivery Landing Page initialized');
+        console.log('Mobile & Desktop download buttons are placeholders');
     }
 
     // Start initialization

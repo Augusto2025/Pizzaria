@@ -14,7 +14,9 @@
     <header class="header" id="header">
         <nav class="nav container">
             <a href="#" class="nav__logo">
-                <span class="nav__logo-icon">🍕</span>
+                <span class="nav__logo-icon" aria-hidden="true">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                </span>
                 <span class="nav__logo-text">Pizzaria Delivery</span>
             </a>
             <ul class="nav__menu" id="nav-menu">
@@ -23,7 +25,11 @@
                 <li><a href="#download" class="nav__link">Download</a></li>
                 <li><a href="#tech" class="nav__link">Tecnologias</a></li>
             </ul>
-            <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menu">
+            <button class="nav__theme-toggle" id="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
+                <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menu" aria-expanded="false">
                 <span class="nav__toggle-icon"></span>
             </button>
         </nav>
@@ -41,15 +47,15 @@
                     </h1>
                     <p class="hero__description">
                         Aplicativo mobile nativo em Flutter e sistema desktop em WPF para gerenciamento completo de pedidos,
-                        cardápio, usuários e entregas. Tudo sincronizado em tempo real.
+                        cardapio, usuarios e entregas. Tudo sincronizado em tempo real.
                     </p>
                     <div class="hero__actions">
                         <a href="#download" class="btn btn--primary btn--large">
-                            <span class="btn__icon">⬇</span>
+                            <span class="btn__icon" aria-hidden="true"></span>
                             Conhecer plataformas
                         </a>
                         <a href="#features" class="btn btn--outline btn--large">
-                            <span class="btn__icon">✨</span>
+                            <span class="btn__icon" aria-hidden="true"></span>
                             Ver funcionalidades
                         </a>
                     </div>
@@ -64,72 +70,37 @@
                         </div>
                         <div class="stat">
                             <span class="stat__number">∞</span>
-                            <span class="stat__label">Escalável</span>
+                            <span class="stat__label">Escalavel</span>
                         </div>
                     </div>
                 </div>
                 <div class="hero__visual">
-                    <div class="hero__device-mockup">
-                        <div class="device device--mobile" id="mobile-device">
-                            <div class="device__screen">
-                                <div class="mobile-preview">
-                                    <div class="mobile-preview__header">
-                                        <div class="mobile-preview__notch"></div>
-                                    </div>
-                                    <div class="mobile-preview__content">
-                                        <div class="mobile-preview__card">
-                                            <div class="mobile-preview__pizza">🍕</div>
-                                            <h4>Pizza Margherita</h4>
-                                            <p>R$ 45,90</p>
-                                        </div>
-                                        <div class="mobile-preview__card">
-                                            <div class="mobile-preview__pizza">🍕</div>
-                                            <h4>Pizza Pepperoni</h4>
-                                            <p>R$ 49,90</p>
-                                        </div>
-                                        <div class="mobile-preview__card">
-                                            <div class="mobile-preview__pizza">🍕</div>
-                                            <h4>Pizza 4 Queijos</h4>
-                                            <p>R$ 52,90</p>
-                                        </div>
-                                    </div>
-                                    <div class="mobile-preview__nav">
-                                        <span class="active">🏠</span>
-                                        <span>🍕</span>
-                                        <span>🛒</span>
-                                        <span>📦</span>
-                                        <span>👤</span>
-                                    </div>
-                                </div>
+                    <div class="hero__illustration">
+                        <div class="illustration__card illustration__card--1">
+                            <div class="illustration__icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </div>
+                            <div class="illustration__content">
+                                <h3>App Mobile</h3>
+                                <p>Flutter nativo para iOS e Android</p>
                             </div>
                         </div>
-                        <div class="device device--desktop" id="desktop-device">
-                            <div class="device__screen">
-                                <div class="desktop-preview">
-                                    <div class="desktop-preview__header">
-                                        <div class="desktop-preview__dots">
-                                            <span></span><span></span><span></span>
-                                        </div>
-                                    </div>
-                                    <div class="desktop-preview__sidebar">
-                                        <div class="desktop-preview__logo">🍕 Pizzaria</div>
-                                        <nav>
-                                            <a class="active">🏠 Início</a>
-                                            <a>🍕 Cardápio</a>
-                                            <a>🛒 Carrinho</a>
-                                            <a>📦 Pedidos</a>
-                                            <a>👤 Perfil</a>
-                                        </nav>
-                                    </div>
-                                    <div class="desktop-preview__content">
-                                        <div class="desktop-preview__grid">
-                                            <div class="desktop-preview__item">🍕 Margherita</div>
-                                            <div class="desktop-preview__item">🍕 Pepperoni</div>
-                                            <div class="desktop-preview__item">🍕 4 Queijos</div>
-                                            <div class="desktop-preview__item">🍕 Calabresa</div>
-                                        </div>
-                                    </div>
-                                </div>
+                        <div class="illustration__card illustration__card--2">
+                            <div class="illustration__icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
+                            <div class="illustration__content">
+                                <h3>Sistema Desktop</h3>
+                                <p>WPF para gestao do restaurante</p>
+                            </div>
+                        </div>
+                        <div class="illustration__card illustration__card--3">
+                            <div class="illustration__icon" aria-hidden="true">
+                                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                            </div>
+                            <div class="illustration__content">
+                                <h3>API Unificada</h3>
+                                <p>REST + WebSockets em tempo real</p>
                             </div>
                         </div>
                     </div>
@@ -141,74 +112,86 @@
             <div class="container">
                 <header class="section-header">
                     <span class="section-header__tag">Funcionalidades</span>
-                    <h2 class="section-header__title">Tudo que você precisa para seu delivery</h2>
-                    <p class="section-header__description">Funcionalidades completas para gerenciar seu negócio de pizza do pedido à entrega</p>
+                    <h2 class="section-header__title">Tudo que voce precisa para seu delivery</h2>
+                    <p class="section-header__description">Funcionalidades completas para gerenciar seu negocio de pizza do pedido a entrega</p>
                 </header>
                 <div class="features__grid">
                     <article class="feature-card">
-                        <div class="feature-card__icon">📱</div>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                        </div>
                         <h3 class="feature-card__title">App Mobile Nativo</h3>
-                        <p class="feature-card__description">Flutter com performance nativa, animações fluidas e experiência de usuário impecável no iOS e Android</p>
+                        <p class="feature-card__description">Flutter com performance nativa, animacoes fluidas e experiencia de usuario impecavel no iOS e Android</p>
                         <ul class="feature-card__list">
-                            <li>Cardápio com personalizações</li>
+                            <li>Cardapio com personalizacoes</li>
                             <li>Carrinho inteligente</li>
                             <li>Rastreamento de pedido em tempo real</li>
-                            <li>Perfil com endereços salvos</li>
+                            <li>Perfil com enderecos salvos</li>
                         </ul>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-card__icon">🖥️</div>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
                         <h3 class="feature-card__title">Sistema Desktop Admin</h3>
-                        <p class="feature-card__description">WPF moderno para gestão completa do restaurante, cozinha e entregas</p>
+                        <p class="feature-card__description">WPF moderno para gestao completa do restaurante, cozinha e entregas</p>
                         <ul class="feature-card__list">
                             <li>Dashboard de pedidos</li>
-                            <li>Gestão de cardápio e estoque</li>
-                            <li>Relatórios de vendas</li>
-                            <li>Configurações do sistema</li>
+                            <li>Gestao de cardapio e estoque</li>
+                            <li>Relatorios de vendas</li>
+                            <li>Configuracoes do sistema</li>
                         </ul>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-card__icon">🔄</div>
-                        <h3 class="feature-card__title">Sincronização Tempo Real</h3>
-                        <p class="feature-card__description">WebSocket e API REST para comunicação instantânea entre mobile, desktop e cozinha</p>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Sincronizacao Tempo Real</h3>
+                        <p class="feature-card__description">WebSocket e API REST para comunicacao instantanea entre mobile, desktop e cozinha</p>
                         <ul class="feature-card__list">
-                            <li>Notificações push</li>
+                            <li>Notificacoes push</li>
                             <li>Status de pedido ao vivo</li>
-                            <li>Atualização de cardápio instantânea</li>
-                            <li>Backup automático na nuvem</li>
+                            <li>Atualizacao de cardapio instantanea</li>
+                            <li>Backup automatico na nuvem</li>
                         </ul>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-card__icon">🔐</div>
-                        <h3 class="feature-card__title">Autenticação Segura</h3>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Autenticacao Segura</h3>
                         <p class="feature-card__description">JWT com refresh token, criptografia BCrypt e armazenamento seguro de credenciais</p>
                         <ul class="feature-card__list">
                             <li>Login social (Google/Apple)</li>
-                            <li>Último acesso rápido</li>
-                            <li>Recuperação de senha</li>
+                            <li>Ultimo acesso rapido</li>
+                            <li>Recuperacao de senha</li>
                             <li>2FA opcional</li>
                         </ul>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-card__icon">💳</div>
-                        <h3 class="feature-card__title">Pagamentos Flexíveis</h3>
-                        <p class="feature-card__description">Múltiplas formas de pagamento integradas com validação segura</p>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Pagamentos Flexiveis</h3>
+                        <p class="feature-card__description">Multiplas formas de pagamento integradas com validacao segura</p>
                         <ul class="feature-card__list">
                             <li>Pix com QR Code</li>
-                            <li>Cartão de crédito/débito</li>
+                            <li>Cartao de credito/debito</li>
                             <li>Dinheiro (troco)</li>
                             <li>Pagamento na entrega</li>
                         </ul>
                     </article>
                     <article class="feature-card">
-                        <div class="feature-card__icon">📍</div>
-                        <h3 class="feature-card__title">Geolocalização Inteligente</h3>
-                        <p class="feature-card__description">Mapas integrados para entrega otimizada e cálculo automático de taxa</p>
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </div>
+                        <h3 class="feature-card__title">Geolocalizacao Inteligente</h3>
+                        <p class="feature-card__description">Mapas integrados para entrega otimizada e calculo automatico de taxa</p>
                         <ul class="feature-card__list">
-                            <li>Endereços salvos com GPS</li>
-                            <li>Cálculo de taxa por distância</li>
+                            <li>Enderecos salvos com GPS</li>
+                            <li>Calculo de taxa por distancia</li>
                             <li>Rota otimizada para motoboys</li>
-                            <li>Busca de CEP automática</li>
+                            <li>Busca de CEP automatica</li>
                         </ul>
                     </article>
                 </div>
@@ -220,12 +203,14 @@
                 <header class="section-header">
                     <span class="section-header__tag">Plataformas</span>
                     <h2 class="section-header__title">Duas interfaces, um sistema</h2>
-                    <p class="section-header__description">Mobile para clientes, Desktop para gestão - compartilhando a mesma API e banco de dados</p>
+                    <p class="section-header__description">Mobile para clientes, Desktop para gestao - compartilhando a mesma API e banco de dados</p>
                 </header>
                 <div class="platforms__grid">
                     <article class="platform-card">
                         <div class="platform-card__header">
-                            <div class="platform-card__icon">📱</div>
+                            <div class="platform-card__icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </div>
                             <div>
                                 <h3 class="platform-card__title">App Mobile (Flutter)</h3>
                                 <span class="platform-card__tag">Cliente Final</span>
@@ -234,13 +219,13 @@
                         <div class="platform-card__features">
                             <h4>Telas principais:</h4>
                             <ul>
-                                <li>🏠 Home com categorias e promoções</li>
-                                <li>🍕 Cardápio com filtros e busca</li>
-                                <li>🛒 Carrinho com personalizações</li>
-                                <li>💳 Checkout com múltiplos pagamentos</li>
-                                <li>📦 Acompanhamento de pedido ao vivo</li>
-                                <li>👤 Perfil com endereços e histórico</li>
-                                <li>⚙️ Configurações (tema, notificações, idioma)</li>
+                                <li>Home com categorias e promocoes</li>
+                                <li>Cardapio com filtros e busca</li>
+                                <li>Carrinho com personalizacoes</li>
+                                <li>Checkout com multiplos pagamentos</li>
+                                <li>Acompanhamento de pedido ao vivo</li>
+                                <li>Perfil com enderecos e historico</li>
+                                <li>Configuracoes (tema, notificacoes, idioma)</li>
                             </ul>
                         </div>
                         <div class="platform-card__tech">
@@ -254,22 +239,24 @@
                     </article>
                     <article class="platform-card">
                         <div class="platform-card__header">
-                            <div class="platform-card__icon">🖥️</div>
+                            <div class="platform-card__icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
                             <div>
                                 <h3 class="platform-card__title">Sistema Desktop (WPF)</h3>
-                                <span class="platform-card__tag">Administração</span>
+                                <span class="platform-card__tag">Administracao</span>
                             </div>
                         </div>
                         <div class="platform-card__features">
-                            <h4>Módulos principais:</h4>
+                            <h4>Modulos principais:</h4>
                             <ul>
-                                <li>📊 Dashboard com métricas em tempo real</li>
-                                <li>🍕 Gestão completa de cardápio</li>
-                                <li>📦 Pedidos: cozinha, entrega, histórico</li>
-                                <li>👥 Usuários e permissões</li>
-                                <li>📈 Relatórios de vendas e desempenho</li>
-                                <li>⚙️ Configurações do sistema</li>
-                                <li>🌐 API REST integrada para o mobile</li>
+                                <li>Dashboard com metricas em tempo real</li>
+                                <li>Gestao completa de cardapio</li>
+                                <li>Pedidos: cozinha, entrega, historico</li>
+                                <li>Usuarios e permissoes</li>
+                                <li>Relatorios de vendas e desempenho</li>
+                                <li>Configuracoes do sistema</li>
+                                <li>API REST integrada para o mobile</li>
                             </ul>
                         </div>
                         <div class="platform-card__tech">
@@ -290,12 +277,14 @@
                 <header class="section-header">
                     <span class="section-header__tag">Download</span>
                     <h2 class="section-header__title">Baixe as plataformas</h2>
-                    <p class="section-header__description">Escolha a plataforma ideal para sua necessidade. <strong>Botões de download são demonstrativos</strong> - aguardando build final.</p>
+                    <p class="section-header__description">Escolha a plataforma ideal para sua necessidade. <strong>Botoes de download sao demonstrativos</strong> - aguardando build final.</p>
                 </header>
                 <div class="download__grid">
                     <article class="download-card">
                         <div class="download-card__header">
-                            <div class="download-card__icon">📱</div>
+                            <div class="download-card__icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+                            </div>
                             <div>
                                 <h3 class="download-card__title">App Mobile</h3>
                                 <p class="download-card__subtitle">Para clientes fazerem pedidos</p>
@@ -311,35 +300,37 @@
                                 <span class="download-card__spec-value">~25 MB</span>
                             </div>
                             <div class="download-card__spec">
-                                <span class="download-card__spec-label">Versão</span>
+                                <span class="download-card__spec-label">Versao</span>
                                 <span class="download-card__spec-value">1.0.0 (Beta)</span>
                             </div>
                         </div>
                         <ul class="download-card__features">
-                            <li>✅ Cardápio offline-first</li>
-                            <li>✅ Login biométrico</li>
-                            <li>✅ Push notifications</li>
-                            <li>✅ Modo escuro/claro</li>
+                            <li>Cardapio offline-first</li>
+                            <li>Login biometrico</li>
+                            <li>Push notifications</li>
+                            <li>Modo escuro/claro</li>
                         </ul>
                         <div class="download-card__actions">
                             <button class="btn btn--primary btn--large download-btn" data-platform="mobile" disabled>
-                                <span class="btn__icon">⬇</span>
+                                <span class="btn__icon" aria-hidden="true"></span>
                                 <span>Baixar APK / IPA</span>
-                                <span class="btn__badge">Indisponível</span>
+                                <span class="btn__badge">Indisponivel</span>
                             </button>
                             <button class="btn btn--ghost download-btn" data-action="qr" data-platform="mobile">
-                                <span class="btn__icon">📷</span>
+                                <span class="btn__icon" aria-hidden="true"></span>
                                 Escanear QR Code
                             </button>
                         </div>
-                        <p class="download-card__note">Builds de produção serão disponibilizados nas lojas oficiais (Play Store / App Store) e via distribuição enterprise.</p>
+                        <p class="download-card__note">Builds de producao serao disponibilizados nas lojas oficiais (Play Store / App Store) e via distribuicao enterprise.</p>
                     </article>
                     <article class="download-card">
                         <div class="download-card__header">
-                            <div class="download-card__icon">🖥️</div>
+                            <div class="download-card__icon" aria-hidden="true">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                            </div>
                             <div>
                                 <h3 class="download-card__title">Sistema Desktop</h3>
-                                <p class="download-card__subtitle">Para administração do restaurante</p>
+                                <p class="download-card__subtitle">Para administracao do restaurante</p>
                             </div>
                         </div>
                         <div class="download-card__info">
@@ -352,43 +343,45 @@
                                 <span class="download-card__spec-value">~80 MB</span>
                             </div>
                             <div class="download-card__spec">
-                                <span class="download-card__spec-label">Versão</span>
+                                <span class="download-card__spec-label">Versao</span>
                                 <span class="download-card__spec-value">1.0.0 (Beta)</span>
                             </div>
                         </div>
                         <ul class="download-card__features">
-                            <li>✅ Auto-atualização via GitHub</li>
-                            <li>✅ Modo offline com sync</li>
-                            <li>✅ Múltiplos monitores</li>
-                            <li>✅ Impressão de comanda/cozinha</li>
+                            <li>Auto-atualizacao via GitHub</li>
+                            <li>Modo offline com sync</li>
+                            <li>Multiplos monitores</li>
+                            <li>Impressao de comanda/cozinha</li>
                         </ul>
                         <div class="download-card__actions">
                             <button class="btn btn--primary btn--large download-btn" data-platform="desktop" disabled>
-                                <span class="btn__icon">⬇</span>
+                                <span class="btn__icon" aria-hidden="true"></span>
                                 <span>Baixar Instalador .exe</span>
-                                <span class="btn__badge">Indisponível</span>
+                                <span class="btn__badge">Indisponivel</span>
                             </button>
                             <button class="btn btn--ghost download-btn" data-action="github" data-platform="desktop">
-                                <span class="btn__icon">🐙</span>
+                                <span class="btn__icon" aria-hidden="true"></span>
                                 Ver no GitHub
                             </button>
                         </div>
-                        <p class="download-card__note">Requer .NET 11 Runtime (incluído no instalador). PostgreSQL local ou remoto configurável.</p>
+                        <p class="download-card__note">Requer .NET 11 Runtime (incluido no instalador). PostgreSQL local ou remoto configuravel.</p>
                     </article>
                 </div>
                 <div class="download__coming-soon">
                     <div class="coming-soon__card">
-                        <span class="coming-soon__icon">🚧</span>
+                        <div class="coming-soon__icon" aria-hidden="true">
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z"/></svg>
+                        </div>
                         <h3>Em desenvolvimento</h3>
-                        <p>Os binários de produção serão publicados após:</p>
+                        <p>Os binarios de producao serao publicados apos:</p>
                         <ul>
-                            <li>Testes de integração completos</li>
+                            <li>Testes de integracao completos</li>
                             <li>Builds assinados (code signing)</li>
-                            <li>Documentação de instalação</li>
-                            <li>Aprovação nas lojas de aplicativos</li>
+                            <li>Documentacao de instalacao</li>
+                            <li>Aprovacao nas lojas de aplicativos</li>
                         </ul>
                         <button class="btn btn--outline" id="notify-btn">
-                            <span class="btn__icon">🔔</span>
+                            <span class="btn__icon" aria-hidden="true"></span>
                             Me avise quando estiver pronto
                         </button>
                     </div>
@@ -401,7 +394,7 @@
                 <header class="section-header">
                     <span class="section-header__tag">Tecnologias</span>
                     <h2 class="section-header__title">Stack moderna e robusta</h2>
-                    <p class="section-header__description">Escolhas tecnológicas pensadas para performance, manutenibilidade e escalabilidade</p>
+                    <p class="section-header__description">Escolhas tecnologicas pensadas para performance, manutenibilidade e escalabilidade</p>
                 </header>
                 <div class="tech__grid">
                     <div class="tech__category">
@@ -450,15 +443,15 @@
         <section class="cta">
             <div class="container">
                 <div class="cta__content">
-                    <h2 class="cta__title">Pronto para começar?</h2>
-                    <p class="cta__description">Entre em contato para demonstração, parceria ou para contribuir com o projeto open source.</p>
+                    <h2 class="cta__title">Pronto para comecar?</h2>
+                    <p class="cta__description">Entre em contato para demonstracao, parceria ou para contribuir com o projeto open source.</p>
                     <div class="cta__actions">
                         <a href="https://github.com/Augusto2025/Pizzaria" class="btn btn--primary btn--large" target="_blank" rel="noopener">
-                            <span class="btn__icon">🐙</span>
+                            <span class="btn__icon" aria-hidden="true"></span>
                             Ver no GitHub
                         </a>
                         <a href="mailto:contato@pizzariadelivery.com" class="btn btn--outline btn--large">
-                            <span class="btn__icon">✉</span>
+                            <span class="btn__icon" aria-hidden="true"></span>
                             Contato
                         </a>
                     </div>
@@ -472,15 +465,25 @@
             <div class="footer__grid">
                 <div class="footer__brand">
                     <a href="#" class="footer__logo">
-                        <span class="footer__logo-icon">🍕</span>
+                        <span class="footer__logo-icon" aria-hidden="true">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        </span>
                         <span class="footer__logo-text">Pizzaria Delivery</span>
                     </a>
-                    <p class="footer__description">Sistema completo de delivery de pizza com aplicativo mobile nativo e sistema desktop para gestão.</p>
+                    <p class="footer__description">Sistema completo de delivery de pizza com aplicativo mobile nativo e sistema desktop para gestao.</p>
                     <div class="footer__social">
-                        <a href="https://github.com/Augusto2025/Pizzaria" class="footer__social-link" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
-                        <a href="#" class="footer__social-link" aria-label="LinkedIn">💼</a>
-                        <a href="#" class="footer__social-link" aria-label="Twitter">🐦</a>
-                        <a href="#" class="footer__social-link" aria-label="Email">✉</a>
+                        <a href="https://github.com/Augusto2025/Pizzaria" class="footer__social-link" target="_blank" rel="noopener" aria-label="GitHub">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.243H18.197l-7.859-8.658-8.123 9.165H3.066l10.404-11.208L3.58.411h2.98l8.052 8.686 8.133-9.491h2.842l-8.94 10.287 8.964 9.473h3.272l-10.743-11.79 7.103-7.816z"/></svg>
+                        </a>
+                        <a href="#" class="footer__social-link" aria-label="Email">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </a>
                     </div>
                 </div>
                 <nav class="footer__nav">
@@ -496,7 +499,7 @@
                     <div class="footer__nav-column">
                         <h4 class="footer__nav-title">Empresa</h4>
                         <ul>
-                            <li><a href="#">Sobre nós</a></li>
+                            <li><a href="#">Sobre nos</a></li>
                             <li><a href="#">Blog</a></li>
                             <li><a href="#">Carreiras</a></li>
                             <li><a href="#">Imprensa</a></li>
@@ -505,7 +508,7 @@
                     <div class="footer__nav-column">
                         <h4 class="footer__nav-title">Suporte</h4>
                         <ul>
-                            <li><a href="#">Documentação</a></li>
+                            <li><a href="#">Documentacao</a></li>
                             <li><a href="#">FAQ</a></li>
                             <li><a href="#">Status do sistema</a></li>
                             <li><a href="#">Contato</a></li>
@@ -517,14 +520,14 @@
                             <li><a href="#">Privacidade</a></li>
                             <li><a href="#">Termos de uso</a></li>
                             <li><a href="#">Cookies</a></li>
-                            <li><a href="#">Licenças</a></li>
+                            <li><a href="#">Licencas</a></li>
                         </ul>
                     </div>
                 </nav>
             </div>
             <div class="footer__bottom">
                 <p class="footer__copyright">&copy; 2025 Pizzaria Delivery. Todos os direitos reservados.</p>
-                <p class="footer__made">Desenvolvido com ❤️ usando Flutter, .NET e tecnologias modernas</p>
+                <p class="footer__made">Desenvolvido com Flutter, .NET e tecnologias modernas</p>
             </div>
         </div>
     </footer>

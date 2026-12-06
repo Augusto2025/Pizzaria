@@ -92,14 +92,15 @@
             const isDark = document.documentElement.classList.contains('dark-mode');
             if (window.scrollY > 20) {
                 header.style.boxShadow = 'var(--shadow-md)';
+                // Keep the orange gradient background, just ensure it's opaque
                 header.style.background = isDark
-                    ? 'rgba(15, 15, 15, 0.95)'
-                    : 'rgba(255, 255, 255, 0.95)';
+                    ? 'var(--gradient-primary-vivid)'
+                    : 'var(--gradient-primary)';
             } else {
                 header.style.boxShadow = 'none';
                 header.style.background = isDark
-                    ? 'rgba(15, 15, 15, 0.9)'
-                    : 'rgba(255, 255, 255, 0.9)';
+                    ? 'var(--gradient-primary-vivid)'
+                    : 'var(--gradient-primary)';
             }
         }, 16);
 
@@ -156,16 +157,12 @@
             const isDark = document.documentElement.classList.toggle('dark-mode');
             localStorage.setItem('theme', isDark ? 'dark' : 'light');
 
-            // Update header scroll effect immediately
+            // Update header background immediately (keep orange gradient)
             const header = $('#header');
-            if (header && window.scrollY > 20) {
+            if (header) {
                 header.style.background = isDark
-                    ? 'rgba(15, 15, 15, 0.95)'
-                    : 'rgba(255, 255, 255, 0.95)';
-            } else if (header) {
-                header.style.background = isDark
-                    ? 'rgba(15, 15, 15, 0.9)'
-                    : 'rgba(255, 255, 255, 0.9)';
+                    ? 'var(--gradient-primary-vivid)'
+                    : 'var(--gradient-primary)';
             }
         });
 

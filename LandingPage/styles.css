@@ -1594,11 +1594,7 @@ html.dark-mode .tech {
     }
 
     .footer__grid {
-        grid-template-columns: 1fr 1fr 1fr 1fr;
-    }
-
-    .footer__brand {
-        grid-column: span 4;
+        grid-template-columns: 2fr repeat(4, 1fr);
     }
 }
 

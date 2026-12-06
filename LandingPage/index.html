@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzaria Delivery - Sistema completo de delivery de pizza com aplicativo mobile (Flutter) e desktop (WPF)">
+    <title>Pizzaria Delivery - Sistema de Delivery de Pizza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header" id="header">
+        <nav class="nav container">
+            <a href="#" class="nav__logo">
+                <span class="nav__logo-icon">🍕</span>
+                <span class="nav__logo-text">Pizzaria Delivery</span>
+            </a>
+            <ul class="nav__menu" id="nav-menu">
+                <li><a href="#features" class="nav__link">Funcionalidades</a></li>
+                <li><a href="#platforms" class="nav__link">Plataformas</a></li>
+                <li><a href="#download" class="nav__link">Download</a></li>
+                <li><a href="#tech" class="nav__link">Tecnologias</a></li>
+            </ul>
+            <button class="nav__toggle" id="nav-toggle" aria-label="Abrir menu">
+                <span class="nav__toggle-icon"></span>
+            </button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container">
+                <div class="hero__content">
+                    <span class="hero__badge">Sistema completo de delivery</span>
+                    <h1 class="hero__title">
+                        Pizzaria Delivery
+                        <br>
+                        <span class="hero__title-highlight">Seu pedido, na sua porta</span>
+                    </h1>
+                    <p class="hero__description">
+                        Aplicativo mobile nativo em Flutter e sistema desktop em WPF para gerenciamento completo de pedidos,
+                        cardápio, usuários e entregas. Tudo sincronizado em tempo real.
+                    </p>
+                    <div class="hero__actions">
+                        <a href="#download" class="btn btn--primary btn--large">
+                            <span class="btn__icon">⬇</span>
+                            Conhecer plataformas
+                        </a>
+                        <a href="#features" class="btn btn--outline btn--large">
+                            <span class="btn__icon">✨</span>
+                            Ver funcionalidades
+                        </a>
+                    </div>
+                    <div class="hero__stats">
+                        <div class="stat">
+                            <span class="stat__number">2</span>
+                            <span class="stat__label">Plataformas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number">100%</span>
+                            <span class="stat__label">Nativo</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat__number">∞</span>
+                            <span class="stat__label">Escalável</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero__visual">
+                    <div class="hero__device-mockup">
+                        <div class="device device--mobile" id="mobile-device">
+                            <div class="device__screen">
+                                <div class="mobile-preview">
+                                    <div class="mobile-preview__header">
+                                        <div class="mobile-preview__notch"></div>
+                                    </div>
+                                    <div class="mobile-preview__content">
+                                        <div class="mobile-preview__card">
+                                            <div class="mobile-preview__pizza">🍕</div>
+                                            <h4>Pizza Margherita</h4>
+                                            <p>R$ 45,90</p>
+                                        </div>
+                                        <div class="mobile-preview__card">
+                                            <div class="mobile-preview__pizza">🍕</div>
+                                            <h4>Pizza Pepperoni</h4>
+                                            <p>R$ 49,90</p>
+                                        </div>
+                                        <div class="mobile-preview__card">
+                                            <div class="mobile-preview__pizza">🍕</div>
+                                            <h4>Pizza 4 Queijos</h4>
+                                            <p>R$ 52,90</p>
+                                        </div>
+                                    </div>
+                                    <div class="mobile-preview__nav">
+                                        <span class="active">🏠</span>
+                                        <span>🍕</span>
+                                        <span>🛒</span>
+                                        <span>📦</span>
+                                        <span>👤</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="device device--desktop" id="desktop-device">
+                            <div class="device__screen">
+                                <div class="desktop-preview">
+                                    <div class="desktop-preview__header">
+                                        <div class="desktop-preview__dots">
+                                            <span></span><span></span><span></span>
+                                        </div>
+                                    </div>
+                                    <div class="desktop-preview__sidebar">
+                                        <div class="desktop-preview__logo">🍕 Pizzaria</div>
+                                        <nav>
+                                            <a class="active">🏠 Início</a>
+                                            <a>🍕 Cardápio</a>
+                                            <a>🛒 Carrinho</a>
+                                            <a>📦 Pedidos</a>
+                                            <a>👤 Perfil</a>
+                                        </nav>
+                                    </div>
+                                    <div class="desktop-preview__content">
+                                        <div class="desktop-preview__grid">
+                                            <div class="desktop-preview__item">🍕 Margherita</div>
+                                            <div class="desktop-preview__item">🍕 Pepperoni</div>
+                                            <div class="desktop-preview__item">🍕 4 Queijos</div>
+                                            <div class="desktop-preview__item">🍕 Calabresa</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" id="features">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag">Funcionalidades</span>
+                    <h2 class="section-header__title">Tudo que você precisa para seu delivery</h2>
+                    <p class="section-header__description">Funcionalidades completas para gerenciar seu negócio de pizza do pedido à entrega</p>
+                </header>
+                <div class="features__grid">
+                    <article class="feature-card">
+                        <div class="feature-card__icon">📱</div>
+                        <h3 class="feature-card__title">App Mobile Nativo</h3>
+                        <p class="feature-card__description">Flutter com performance nativa, animações fluidas e experiência de usuário impecável no iOS e Android</p>
+                        <ul class="feature-card__list">
+                            <li>Cardápio com personalizações</li>
+                            <li>Carrinho inteligente</li>
+                            <li>Rastreamento de pedido em tempo real</li>
+                            <li>Perfil com endereços salvos</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__icon">🖥️</div>
+                        <h3 class="feature-card__title">Sistema Desktop Admin</h3>
+                        <p class="feature-card__description">WPF moderno para gestão completa do restaurante, cozinha e entregas</p>
+                        <ul class="feature-card__list">
+                            <li>Dashboard de pedidos</li>
+                            <li>Gestão de cardápio e estoque</li>
+                            <li>Relatórios de vendas</li>
+                            <li>Configurações do sistema</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__icon">🔄</div>
+                        <h3 class="feature-card__title">Sincronização Tempo Real</h3>
+                        <p class="feature-card__description">WebSocket e API REST para comunicação instantânea entre mobile, desktop e cozinha</p>
+                        <ul class="feature-card__list">
+                            <li>Notificações push</li>
+                            <li>Status de pedido ao vivo</li>
+                            <li>Atualização de cardápio instantânea</li>
+                            <li>Backup automático na nuvem</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__icon">🔐</div>
+                        <h3 class="feature-card__title">Autenticação Segura</h3>
+                        <p class="feature-card__description">JWT com refresh token, criptografia BCrypt e armazenamento seguro de credenciais</p>
+                        <ul class="feature-card__list">
+                            <li>Login social (Google/Apple)</li>
+                            <li>Último acesso rápido</li>
+                            <li>Recuperação de senha</li>
+                            <li>2FA opcional</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__icon">💳</div>
+                        <h3 class="feature-card__title">Pagamentos Flexíveis</h3>
+                        <p class="feature-card__description">Múltiplas formas de pagamento integradas com validação segura</p>
+                        <ul class="feature-card__list">
+                            <li>Pix com QR Code</li>
+                            <li>Cartão de crédito/débito</li>
+                            <li>Dinheiro (troco)</li>
+                            <li>Pagamento na entrega</li>
+                        </ul>
+                    </article>
+                    <article class="feature-card">
+                        <div class="feature-card__icon">📍</div>
+                        <h3 class="feature-card__title">Geolocalização Inteligente</h3>
+                        <p class="feature-card__description">Mapas integrados para entrega otimizada e cálculo automático de taxa</p>
+                        <ul class="feature-card__list">
+                            <li>Endereços salvos com GPS</li>
+                            <li>Cálculo de taxa por distância</li>
+                            <li>Rota otimizada para motoboys</li>
+                            <li>Busca de CEP automática</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="platforms" id="platforms">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag">Plataformas</span>
+                    <h2 class="section-header__title">Duas interfaces, um sistema</h2>
+                    <p class="section-header__description">Mobile para clientes, Desktop para gestão - compartilhando a mesma API e banco de dados</p>
+                </header>
+                <div class="platforms__grid">
+                    <article class="platform-card">
+                        <div class="platform-card__header">
+                            <div class="platform-card__icon">📱</div>
+                            <div>
+                                <h3 class="platform-card__title">App Mobile (Flutter)</h3>
+                                <span class="platform-card__tag">Cliente Final</span>
+                            </div>
+                        </div>
+                        <div class="platform-card__features">
+                            <h4>Telas principais:</h4>
+                            <ul>
+                                <li>🏠 Home com categorias e promoções</li>
+                                <li>🍕 Cardápio com filtros e busca</li>
+                                <li>🛒 Carrinho com personalizações</li>
+                                <li>💳 Checkout com múltiplos pagamentos</li>
+                                <li>📦 Acompanhamento de pedido ao vivo</li>
+                                <li>👤 Perfil com endereços e histórico</li>
+                                <li>⚙️ Configurações (tema, notificações, idioma)</li>
+                            </ul>
+                        </div>
+                        <div class="platform-card__tech">
+                            <span class="tech-badge">Flutter 3.x</span>
+                            <span class="tech-badge">Riverpod</span>
+                            <span class="tech-badge">GoRouter</span>
+                            <span class="tech-badge">Dio</span>
+                            <span class="tech-badge">Secure Storage</span>
+                        </div>
+                        <a href="#download" class="platform-card__cta btn btn--outline">Ver download mobile</a>
+                    </article>
+                    <article class="platform-card">
+                        <div class="platform-card__header">
+                            <div class="platform-card__icon">🖥️</div>
+                            <div>
+                                <h3 class="platform-card__title">Sistema Desktop (WPF)</h3>
+                                <span class="platform-card__tag">Administração</span>
+                            </div>
+                        </div>
+                        <div class="platform-card__features">
+                            <h4>Módulos principais:</h4>
+                            <ul>
+                                <li>📊 Dashboard com métricas em tempo real</li>
+                                <li>🍕 Gestão completa de cardápio</li>
+                                <li>📦 Pedidos: cozinha, entrega, histórico</li>
+                                <li>👥 Usuários e permissões</li>
+                                <li>📈 Relatórios de vendas e desempenho</li>
+                                <li>⚙️ Configurações do sistema</li>
+                                <li>🌐 API REST integrada para o mobile</li>
+                            </ul>
+                        </div>
+                        <div class="platform-card__tech">
+                            <span class="tech-badge">.NET 11 / WPF</span>
+                            <span class="tech-badge">EF Core</span>
+                            <span class="tech-badge">ASP.NET Core</span>
+                            <span class="tech-badge">PostgreSQL</span>
+                            <span class="tech-badge">JWT Auth</span>
+                        </div>
+                        <a href="#download" class="platform-card__cta btn btn--outline">Ver download desktop</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="download" id="download">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag">Download</span>
+                    <h2 class="section-header__title">Baixe as plataformas</h2>
+                    <p class="section-header__description">Escolha a plataforma ideal para sua necessidade. <strong>Botões de download são demonstrativos</strong> - aguardando build final.</p>
+                </header>
+                <div class="download__grid">
+                    <article class="download-card">
+                        <div class="download-card__header">
+                            <div class="download-card__icon">📱</div>
+                            <div>
+                                <h3 class="download-card__title">App Mobile</h3>
+                                <p class="download-card__subtitle">Para clientes fazerem pedidos</p>
+                            </div>
+                        </div>
+                        <div class="download-card__info">
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Plataforma</span>
+                                <span class="download-card__spec-value">Android 8+ / iOS 13+</span>
+                            </div>
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Tamanho estimado</span>
+                                <span class="download-card__spec-value">~25 MB</span>
+                            </div>
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Versão</span>
+                                <span class="download-card__spec-value">1.0.0 (Beta)</span>
+                            </div>
+                        </div>
+                        <ul class="download-card__features">
+                            <li>✅ Cardápio offline-first</li>
+                            <li>✅ Login biométrico</li>
+                            <li>✅ Push notifications</li>
+                            <li>✅ Modo escuro/claro</li>
+                        </ul>
+                        <div class="download-card__actions">
+                            <button class="btn btn--primary btn--large download-btn" data-platform="mobile" disabled>
+                                <span class="btn__icon">⬇</span>
+                                <span>Baixar APK / IPA</span>
+                                <span class="btn__badge">Indisponível</span>
+                            </button>
+                            <button class="btn btn--ghost download-btn" data-action="qr" data-platform="mobile">
+                                <span class="btn__icon">📷</span>
+                                Escanear QR Code
+                            </button>
+                        </div>
+                        <p class="download-card__note">Builds de produção serão disponibilizados nas lojas oficiais (Play Store / App Store) e via distribuição enterprise.</p>
+                    </article>
+                    <article class="download-card">
+                        <div class="download-card__header">
+                            <div class="download-card__icon">🖥️</div>
+                            <div>
+                                <h3 class="download-card__title">Sistema Desktop</h3>
+                                <p class="download-card__subtitle">Para administração do restaurante</p>
+                            </div>
+                        </div>
+                        <div class="download-card__info">
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Plataforma</span>
+                                <span class="download-card__spec-value">Windows 10/11 (x64)</span>
+                            </div>
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Tamanho estimado</span>
+                                <span class="download-card__spec-value">~80 MB</span>
+                            </div>
+                            <div class="download-card__spec">
+                                <span class="download-card__spec-label">Versão</span>
+                                <span class="download-card__spec-value">1.0.0 (Beta)</span>
+                            </div>
+                        </div>
+                        <ul class="download-card__features">
+                            <li>✅ Auto-atualização via GitHub</li>
+                            <li>✅ Modo offline com sync</li>
+                            <li>✅ Múltiplos monitores</li>
+                            <li>✅ Impressão de comanda/cozinha</li>
+                        </ul>
+                        <div class="download-card__actions">
+                            <button class="btn btn--primary btn--large download-btn" data-platform="desktop" disabled>
+                                <span class="btn__icon">⬇</span>
+                                <span>Baixar Instalador .exe</span>
+                                <span class="btn__badge">Indisponível</span>
+                            </button>
+                            <button class="btn btn--ghost download-btn" data-action="github" data-platform="desktop">
+                                <span class="btn__icon">🐙</span>
+                                Ver no GitHub
+                            </button>
+                        </div>
+                        <p class="download-card__note">Requer .NET 11 Runtime (incluído no instalador). PostgreSQL local ou remoto configurável.</p>
+                    </article>
+                </div>
+                <div class="download__coming-soon">
+                    <div class="coming-soon__card">
+                        <span class="coming-soon__icon">🚧</span>
+                        <h3>Em desenvolvimento</h3>
+                        <p>Os binários de produção serão publicados após:</p>
+                        <ul>
+                            <li>Testes de integração completos</li>
+                            <li>Builds assinados (code signing)</li>
+                            <li>Documentação de instalação</li>
+                            <li>Aprovação nas lojas de aplicativos</li>
+                        </ul>
+                        <button class="btn btn--outline" id="notify-btn">
+                            <span class="btn__icon">🔔</span>
+                            Me avise quando estiver pronto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tech" id="tech">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-header__tag">Tecnologias</span>
+                    <h2 class="section-header__title">Stack moderna e robusta</h2>
+                    <p class="section-header__description">Escolhas tecnológicas pensadas para performance, manutenibilidade e escalabilidade</p>
+                </header>
+                <div class="tech__grid">
+                    <div class="tech__category">
+                        <h3 class="tech__category-title">Mobile (Flutter)</h3>
+                        <div class="tech__tags">
+                            <span class="tech-tag">Flutter 3.x</span>
+                            <span class="tech-tag">Dart 3.x</span>
+                            <span class="tech-tag">Riverpod 3.x</span>
+                            <span class="tech-tag">GoRouter</span>
+                            <span class="tech-tag">Dio</span>
+                            <span class="tech-tag">Flutter Secure Storage</span>
+                            <span class="tech-tag">SharedPreferences</span>
+                            <span class="tech-tag">Package Info Plus</span>
+                            <span class="tech-tag">URL Launcher</span>
+                        </div>
+                    </div>
+                    <div class="tech__category">
+                        <h3 class="tech__category-title">Desktop (WPF / .NET)</h3>
+                        <div class="tech__tags">
+                            <span class="tech-tag">.NET 11 / WPF</span>
+                            <span class="tech-tag">Entity Framework Core</span>
+                            <span class="tech-tag">ASP.NET Core Web API</span>
+                            <span class="tech-tag">PostgreSQL / Npgsql</span>
+                            <span class="tech-tag">JWT Bearer Auth</span>
+                            <span class="tech-tag">BCrypt.Net-Next</span>
+                            <span class="tech-tag">Swagger / OpenAPI</span>
+                            <span class="tech-tag">DotNetEnv</span>
+                            <span class="tech-tag">System.Text.Json</span>
+                        </div>
+                    </div>
+                    <div class="tech__category">
+                        <h3 class="tech__category-title">Infraestrutura & DevOps</h3>
+                        <div class="tech__tags">
+                            <span class="tech-tag">Git / GitHub</span>
+                            <span class="tech-tag">GitHub Actions (CI/CD)</span>
+                            <span class="tech-tag">Render / Neon (Free Tier)</span>
+                            <span class="tech-tag">Docker (opcional)</span>
+                            <span class="tech-tag">HTTPS / SSL</span>
+                            <span class="tech-tag">WebSockets</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta">
+            <div class="container">
+                <div class="cta__content">
+                    <h2 class="cta__title">Pronto para começar?</h2>
+                    <p class="cta__description">Entre em contato para demonstração, parceria ou para contribuir com o projeto open source.</p>
+                    <div class="cta__actions">
+                        <a href="https://github.com/Augusto2025/Pizzaria" class="btn btn--primary btn--large" target="_blank" rel="noopener">
+                            <span class="btn__icon">🐙</span>
+                            Ver no GitHub
+                        </a>
+                        <a href="mailto:contato@pizzariadelivery.com" class="btn btn--outline btn--large">
+                            <span class="btn__icon">✉</span>
+                            Contato
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer__grid">
+                <div class="footer__brand">
+                    <a href="#" class="footer__logo">
+                        <span class="footer__logo-icon">🍕</span>
+                        <span class="footer__logo-text">Pizzaria Delivery</span>
+                    </a>
+                    <p class="footer__description">Sistema completo de delivery de pizza com aplicativo mobile nativo e sistema desktop para gestão.</p>
+                    <div class="footer__social">
+                        <a href="https://github.com/Augusto2025/Pizzaria" class="footer__social-link" target="_blank" rel="noopener" aria-label="GitHub">🐙</a>
+                        <a href="#" class="footer__social-link" aria-label="LinkedIn">💼</a>
+                        <a href="#" class="footer__social-link" aria-label="Twitter">🐦</a>
+                        <a href="#" class="footer__social-link" aria-label="Email">✉</a>
+                    </div>
+                </div>
+                <nav class="footer__nav">
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Produto</h4>
+                        <ul>
+                            <li><a href="#features">Funcionalidades</a></li>
+                            <li><a href="#platforms">Plataformas</a></li>
+                            <li><a href="#download">Download</a></li>
+                            <li><a href="#tech">Tecnologias</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Empresa</h4>
+                        <ul>
+                            <li><a href="#">Sobre nós</a></li>
+                            <li><a href="#">Blog</a></li>
+                            <li><a href="#">Carreiras</a></li>
+                            <li><a href="#">Imprensa</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Suporte</h4>
+                        <ul>
+                            <li><a href="#">Documentação</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Status do sistema</a></li>
+                            <li><a href="#">Contato</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer__nav-column">
+                        <h4 class="footer__nav-title">Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacidade</a></li>
+                            <li><a href="#">Termos de uso</a></li>
+                            <li><a href="#">Cookies</a></li>
+                            <li><a href="#">Licenças</a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div>
+            <div class="footer__bottom">
+                <p class="footer__copyright">&copy; 2025 Pizzaria Delivery. Todos os direitos reservados.</p>
+                <p class="footer__made">Desenvolvido com ❤️ usando Flutter, .NET e tecnologias modernas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

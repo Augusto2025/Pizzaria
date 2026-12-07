@@ -9,8 +9,7 @@
              xmlns:viewsCart="clr-namespace:PizzariaDesktop.Views.Cart"
              xmlns:viewsOrders="clr-namespace:PizzariaDesktop.Views.Orders"
              xmlns:viewsProfile="clr-namespace:PizzariaDesktop.Views.Profile"
-             xmlns:vm="clr-namespace:PizzariaDesktop.ViewModels"
-             StartupUri="MainWindow.xaml">
+             xmlns:vm="clr-namespace:PizzariaDesktop.ViewModels">
     <Application.Resources>
         <ResourceDictionary>
             <!-- Colors -->

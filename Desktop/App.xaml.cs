@@ -48,6 +48,10 @@ namespace PizzariaDesktop
             // Carrega recursos e conversores
             InitializeComponent();
 
+            // Cria e mostra a MainWindow DEPOIS dos serviços estarem prontos
+            var mainWindow = new MainWindow();
+            mainWindow.Show();
+
             // Global exception handlers
             this.DispatcherUnhandledException += App_DispatcherUnhandledException;
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;

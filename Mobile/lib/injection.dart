@@ -4,6 +4,7 @@ import 'package:pretty_dio_logger/pretty_dio_logger.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:pizza/core/services/auth_service.dart';
+import 'package:pizza/core/exceptions/validation_exception.dart';
 import 'package:pizza/data/sources/api/api_service.dart';
 import 'package:pizza/data/repositories/auth_repository.dart';
 import 'package:pizza/data/repositories/menu_repository.dart';
@@ -174,6 +175,20 @@ Dio _createDio() {
         if (error.response?.statusCode == 401) {
           // Token expirado ou inválido
           await AuthService.logout();
+        }
+        return handler.next(error);
+      },
+    ),
+  );
+
+  // Interceptor para tratamento de erros de validação (400)
+  // Converte erros 400 do backend (ProblemDetails RFC 7807) em ValidationException
+  dio.interceptors.add(
+    InterceptorsWrapper(
+      onError: (error, handler) async {
+        if (error.response?.statusCode == 400) {
+          // Lança ValidationException com erros por campo
+          throw ValidationException.fromDioError(error);
         }
         return handler.next(error);
       },

@@ -55,7 +55,7 @@ abstract class UserDto with _$UserDto {
     required String email,
     required String phone,
     required DateTime createdAt,
-    required List<AddressDto> addresses,
+    @Default([]) List<AddressDto> addresses,
   }) = _UserDto;
 
   factory UserDto.fromJson(Map<String, dynamic> json) => _$UserDtoFromJson(json);
@@ -70,6 +70,11 @@ abstract class UserStatsDto with _$UserStatsDto {
   }) = _UserStatsDto;
 
   factory UserStatsDto.fromJson(Map<String, dynamic> json) => _$UserStatsDtoFromJson(json);
+}
+
+/// Extension para acesso seguro a addresses (nunca null)
+extension UserDtoX on UserDto {
+  List<AddressDto> get safeAddresses => addresses!;
 }
 
 @freezed

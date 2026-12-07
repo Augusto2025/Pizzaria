@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pizza/core/constants/app_colors.dart';
 import 'package:pizza/core/constants/app_strings.dart';
 import 'package:pizza/core/constants/app_routes.dart';
+import 'package:pizza/core/exceptions/validation_exception.dart';
 import 'package:pizza/core/providers/auth_providers.dart';
 import 'package:pizza/shared/widgets/custom_button.dart';
 import 'package:pizza/shared/widgets/custom_text_field.dart';
@@ -27,6 +29,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   bool _obscureConfirmPassword = true;
   bool _acceptTerms = false;
 
+  // Erros de validação por campo (do backend)
+  final Map<String, String> _fieldErrors = {};
+
   @override
   void dispose() {
     _nameController.dispose();
@@ -38,6 +43,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
   }
 
   Future<void> _handleRegister() async {
+    // Limpa erros anteriores
+    _fieldErrors.clear();
+
     if (!_formKey.currentState!.validate()) return;
     if (!_acceptTerms) {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -46,7 +54,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
       return;
     }
 
-    final success = await ref.read(authProvider.notifier).register(
+    final notifier = ref.read(authProvider.notifier);
+    final success = await notifier.register(
       name: _nameController.text.trim(),
       email: _emailController.text.trim(),
       phone: _phoneController.text.replaceAll(RegExp(r'[^0-9]'), ''),
@@ -57,6 +66,21 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     if (success && mounted) {
       context.go(AppRoutes.home);
     } else if (mounted) {
+      // Verifica se há ValidationException com erros por campo
+      final validationException = notifier.lastValidationException;
+      if (validationException != null && validationException.fieldErrors.isNotEmpty) {
+        // Atualiza erros por campo
+        validationException.fieldErrors.forEach((field, errors) {
+          if (errors.isNotEmpty) {
+            _fieldErrors[field] = errors.first;
+          }
+        });
+        // Força rebuild para mostrar erros nos campos
+        setState(() {});
+        return;
+      }
+
+      // Erro genérico
       final error = ref.read(authProvider).error;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -64,6 +88,16 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           backgroundColor: AppColors.error,
         ),
       );
+    }
+  }
+
+  /// Obtém erro de validação para um campo (do backend)
+  String? _getFieldError(String field) => _fieldErrors[field];
+
+  /// Limpa erro de um campo quando o usuário começa a digitar
+  void _clearFieldError(String field) {
+    if (_fieldErrors.containsKey(field)) {
+      setState(() => _fieldErrors.remove(field));
     }
   }
 
@@ -147,6 +181,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   prefixIcon: Icons.person_outline,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Name');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -155,6 +193,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Name'),
                 ),
 
                 const SizedBox(height: 16),
@@ -168,6 +207,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   prefixIcon: Icons.email_outlined,
                   textInputAction: TextInputAction.next,
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Email');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -176,6 +219,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Email'),
                 ),
 
                 const SizedBox(height: 16),
@@ -188,7 +232,15 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   keyboardType: TextInputType.phone,
                   prefixIcon: Icons.phone_outlined,
                   textInputAction: TextInputAction.next,
+                  inputFormatters: [
+                    FilteringTextInputFormatter.digitsOnly,
+                    _PhoneNumberFormatter(),
+                  ],
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Phone');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -197,6 +249,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Phone'),
                 ),
 
                 const SizedBox(height: 16),
@@ -219,6 +272,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     },
                   ),
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Password');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -227,6 +284,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Password'),
                 ),
 
                 const SizedBox(height: 16),
@@ -249,6 +307,10 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     },
                   ),
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('ConfirmPassword');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -257,6 +319,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('ConfirmPassword'),
                   onSubmitted: (_) => _handleRegister(),
                 ),
 
@@ -340,6 +403,44 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Formatador de telefone: (XX) XXXXX-XXXX
+class _PhoneNumberFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    // Remove tudo que não é dígito
+    final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+
+    // Limita a 11 dígitos (DDD + 9 dígitos)
+    if (digits.length > 11) {
+      return oldValue;
+    }
+
+    // Formata conforme o tamanho
+    String formatted = '';
+    if (digits.length >= 2) {
+      formatted = '(${digits.substring(0, 2)}) ';
+      if (digits.length > 2) {
+        final rest = digits.substring(2);
+        if (rest.length <= 5) {
+          formatted += rest;
+        } else {
+          formatted += '${rest.substring(0, 5)}-${rest.substring(5)}';
+        }
+      }
+    } else if (digits.isNotEmpty) {
+      formatted = '($digits';
+    }
+
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
     );
   }
 }

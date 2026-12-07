@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pizza/core/constants/app_routes.dart';
+import 'package:pizza/core/providers/auth_providers.dart';
 import 'package:pizza/core/providers/cart_providers.dart';
+import 'package:pizza/core/services/auth_service.dart';
 import 'package:pizza/features/auth/presentation/screens/login_screen.dart';
 import 'package:pizza/features/auth/presentation/screens/register_screen.dart';
 import 'package:pizza/features/home/presentation/screens/home_screen.dart';
@@ -139,20 +141,19 @@ class AppRouter {
     ],
 
     // Redirect para proteção de rotas
-    redirect: (context, state) {
-      // TODO: Implementar verificação de autenticação
-      // final isLoggedIn = AuthService.isLoggedIn();
-      // final isLoggingIn = state.matchedLocation == AppRoutes.login ||
-      //     state.matchedLocation == AppRoutes.register ||
-      //     state.matchedLocation == AppRoutes.forgotPassword;
-      //
-      // if (!isLoggedIn && !isLoggingIn) {
-      //   return AppRoutes.login;
-      // }
-      //
-      // if (isLoggedIn && isLoggingIn) {
-      //   return AppRoutes.home;
-      // }
+    redirect: (context, state) async {
+      final isLoggedIn = await AuthService.isLoggedIn();
+      final isLoggingIn = state.matchedLocation == AppRoutes.login ||
+          state.matchedLocation == AppRoutes.register ||
+          state.matchedLocation == AppRoutes.forgotPassword;
+
+      if (!isLoggedIn && !isLoggingIn) {
+        return AppRoutes.login;
+      }
+
+      if (isLoggedIn && isLoggingIn) {
+        return AppRoutes.home;
+      }
       return null;
     },
   );

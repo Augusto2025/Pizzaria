@@ -57,9 +57,11 @@ _UserDto _$UserDtoFromJson(Map<String, dynamic> json) => _UserDto(
   email: json['email'] as String,
   phone: json['phone'] as String,
   createdAt: DateTime.parse(json['createdAt'] as String),
-  addresses: (json['addresses'] as List<dynamic>)
-      .map((e) => AddressDto.fromJson(e as Map<String, dynamic>))
-      .toList(),
+  addresses:
+      (json['addresses'] as List<dynamic>?)
+          ?.map((e) => AddressDto.fromJson(e as Map<String, dynamic>))
+          .toList() ??
+      const [],
 );
 
 Map<String, dynamic> _$UserDtoToJson(_UserDto instance) => <String, dynamic>{

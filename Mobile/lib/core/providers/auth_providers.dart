@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:pizza/core/services/auth_service.dart';
+import 'package:pizza/core/exceptions/validation_exception.dart';
 import 'package:pizza/data/repositories/auth_repository.dart';
 import 'package:pizza/data/models/auth_models.dart';
 import 'package:pizza/data/sources/api/api_service.dart';
@@ -63,14 +64,24 @@ final currentUserProvider = NotifierProvider<CurrentUserNotifier, UserDto?>(
 /// Notifier para autenticação (login/logout) - Riverpod 3.x: AsyncNotifier
 class AuthNotifier extends AsyncNotifier<void> {
   late final AuthRepository _authRepository;
+  ValidationException? _lastValidationException;
 
   @override
   void build() {
     _authRepository = ref.watch(authRepositoryProvider);
   }
 
+  /// Obtém a última exceção de validação (para acessar erros por campo)
+  ValidationException? get lastValidationException => _lastValidationException;
+
+  /// Limpa a exceção de validação
+  void clearValidationException() {
+    _lastValidationException = null;
+  }
+
   Future<bool> login(String email, String password) async {
     state = const AsyncValue.loading();
+    _lastValidationException = null;
     try {
       final request = LoginRequest(email: email, password: password);
       final response = await _authRepository.login(request);
@@ -86,6 +97,10 @@ class AuthNotifier extends AsyncNotifier<void> {
       ref.read(currentUserProvider.notifier).setUser(response.user);
       state = const AsyncValue.data(null);
       return true;
+    } on ValidationException catch (e, stackTrace) {
+      _lastValidationException = e;
+      state = AsyncValue.error(e, stackTrace);
+      return false;
     } catch (e, stackTrace) {
       state = AsyncValue.error(e, stackTrace);
       return false;
@@ -100,6 +115,7 @@ class AuthNotifier extends AsyncNotifier<void> {
     required String confirmPassword,
   }) async {
     state = const AsyncValue.loading();
+    _lastValidationException = null;
     try {
       final request = RegisterRequest(
         name: name,
@@ -121,6 +137,10 @@ class AuthNotifier extends AsyncNotifier<void> {
       ref.read(currentUserProvider.notifier).setUser(response.user);
       state = const AsyncValue.data(null);
       return true;
+    } on ValidationException catch (e, stackTrace) {
+      _lastValidationException = e;
+      state = AsyncValue.error(e, stackTrace);
+      return false;
     } catch (e, stackTrace) {
       state = AsyncValue.error(e, stackTrace);
       return false;
@@ -135,6 +155,24 @@ class AuthNotifier extends AsyncNotifier<void> {
       state = const AsyncValue.data(null);
     } catch (e, stackTrace) {
       state = AsyncValue.error(e, stackTrace);
+    }
+  }
+
+  Future<bool> deleteAccount() async {
+    state = const AsyncValue.loading();
+    try {
+      await _authRepository.deleteAccount();
+      await AuthService.logout();
+      ref.read(currentUserProvider.notifier).clearUser();
+      state = const AsyncValue.data(null);
+      return true;
+    } on ValidationException catch (e, stackTrace) {
+      _lastValidationException = e;
+      state = AsyncValue.error(e, stackTrace);
+      return false;
+    } catch (e, stackTrace) {
+      state = AsyncValue.error(e, stackTrace);
+      return false;
     }
   }
 }

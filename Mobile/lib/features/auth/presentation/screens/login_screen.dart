@@ -7,6 +7,7 @@ import 'package:pizza/shared/widgets/custom_button.dart';
 import 'package:pizza/shared/widgets/custom_text_field.dart';
 import 'package:pizza/core/providers/auth_providers.dart';
 import 'package:pizza/core/services/auth_service.dart';
+import 'package:pizza/core/exceptions/validation_exception.dart';
 
 /// Tela de Login
 class LoginScreen extends ConsumerStatefulWidget {
@@ -26,10 +27,23 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   String? _lastLoginEmail;
   bool _hasLastLogin = false;
 
+  // Erros de validação por campo (do backend)
+  final Map<String, String> _fieldErrors = {};
+
   @override
   void initState() {
     super.initState();
     _loadLastLogin();
+  }
+
+  /// Obtém erro de validação para um campo (do backend)
+  String? _getFieldError(String field) => _fieldErrors[field];
+
+  /// Limpa erro de um campo quando o usuário começa a digitar
+  void _clearFieldError(String field) {
+    if (_fieldErrors.containsKey(field)) {
+      setState(() => _fieldErrors.remove(field));
+    }
   }
 
   Future<void> _loadLastLogin() async {
@@ -50,9 +64,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _handleLogin() async {
+    // Limpa erros anteriores
+    _fieldErrors.clear();
+
     if (!_formKey.currentState!.validate()) return;
 
-    final success = await ref.read(authProvider.notifier).login(
+    final notifier = ref.read(authProvider.notifier);
+    final success = await notifier.login(
       _emailController.text.trim(),
       _passwordController.text,
     );
@@ -60,6 +78,21 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (success && mounted) {
       context.go('/home');
     } else if (mounted) {
+      // Verifica se há ValidationException com erros por campo
+      final validationException = notifier.lastValidationException;
+      if (validationException != null && validationException.fieldErrors.isNotEmpty) {
+        // Atualiza erros por campo
+        validationException.fieldErrors.forEach((field, errors) {
+          if (errors.isNotEmpty) {
+            _fieldErrors[field] = errors.first;
+          }
+        });
+        // Força rebuild para mostrar erros nos campos
+        setState(() {});
+        return;
+      }
+
+      // Erro genérico
       final error = ref.read(authProvider).error;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
@@ -87,11 +120,30 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     if (success && mounted) {
       context.go('/home');
     } else if (mounted) {
-      final error = ref.read(authProvider).error;
+      // Login falhou (conta excluída, senha mudou, token inválido)
+      // Limpa credenciais salvas pois não são mais válidas
+      await AuthService.clearLastLogin();
+
+      // Atualiza UI para esconder botão "Último acesso"
+      setState(() {
+        _hasLastLogin = false;
+        _lastLoginEmail = null;
+      });
+
+      // Mostra mensagem amigável
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text(error?.toString() ?? 'Erro no último acesso'),
-          backgroundColor: AppColors.error,
+          content: const Text(
+            'Sua sessão expirou ou a conta não existe mais. '
+            'Por favor, digite seu email e senha para entrar.',
+          ),
+          backgroundColor: AppColors.warning,
+          duration: const Duration(seconds: 4),
+          action: SnackBarAction(
+            label: 'OK',
+            textColor: Colors.white,
+            onPressed: () {},
+          ),
         ),
       );
     }
@@ -176,6 +228,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                   keyboardType: TextInputType.emailAddress,
                   prefixIcon: Icons.email_outlined,
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Email');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -184,6 +240,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Email'),
                 ),
 
                 const SizedBox(height: 16),
@@ -205,6 +262,10 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     },
                   ),
                   validator: (value) {
+                    // Prioriza erro do backend
+                    final backendError = _getFieldError('Password');
+                    if (backendError != null) return backendError;
+
                     if (value == null || value.isEmpty) {
                       return AppStrings.requiredField;
                     }
@@ -213,6 +274,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                     }
                     return null;
                   },
+                  onChanged: (_) => _clearFieldError('Password'),
                 ),
 
                 // Último Acesso Button

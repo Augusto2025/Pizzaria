@@ -1357,7 +1357,7 @@ return $default(_that.id,_that.name,_that.email,_that.phone,_that.createdAt,_tha
 @JsonSerializable()
 
 class _UserDto implements UserDto {
-  const _UserDto({required this.id, required this.name, required this.email, required this.phone, required this.createdAt, required  List<AddressDto> addresses}): _addresses = addresses;
+  const _UserDto({required this.id, required this.name, required this.email, required this.phone, required this.createdAt,  List<AddressDto> addresses = const []}): _addresses = addresses;
   factory _UserDto.fromJson(Map<String, dynamic> json) => _$UserDtoFromJson(json);
 
 @override final  String id;
@@ -1366,7 +1366,7 @@ class _UserDto implements UserDto {
 @override final  String phone;
 @override final  DateTime createdAt;
  final  List<AddressDto> _addresses;
-@override List<AddressDto> get addresses {
+@override@JsonKey() List<AddressDto> get addresses {
   if (_addresses is EqualUnmodifiableListView) return _addresses;
   // ignore: implicit_dynamic_type
   return EqualUnmodifiableListView(_addresses);

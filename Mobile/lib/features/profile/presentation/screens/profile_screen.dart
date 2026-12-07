@@ -198,7 +198,11 @@ class ProfileScreen extends ConsumerWidget {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Excluir conta'),
-        content: const Text('Esta ação é irreversível. Tem certeza?'),
+        content: const Text(
+          'Esta ação é irreversível. Todos os seus dados, '
+          'pedidos e endereços serão permanentemente removidos. '
+          'Tem certeza que deseja continuar?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext),
@@ -207,13 +211,29 @@ class ProfileScreen extends ConsumerWidget {
           TextButton(
             onPressed: () async {
               Navigator.pop(dialogContext);
-              // TODO: Implementar exclusão de conta via API
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Funcionalidade em desenvolvimento')),
-              );
+              final success = await ref.read(authProvider.notifier).deleteAccount();
+              if (context.mounted) {
+                if (success) {
+                  context.go(AppRoutes.login);
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Conta excluída com sucesso'),
+                      backgroundColor: AppColors.success,
+                    ),
+                  );
+                } else {
+                  final error = ref.read(authProvider).error;
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(error?.toString() ?? 'Erro ao excluir conta'),
+                      backgroundColor: AppColors.error,
+                    ),
+                  );
+                }
+              }
             },
             style: TextButton.styleFrom(foregroundColor: AppColors.error),
-            child: const Text('Excluir'),
+            child: const Text('Excluir permanentemente'),
           ),
         ],
       ),

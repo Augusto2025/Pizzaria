@@ -1032,3 +1032,372 @@ export 'order_models.dart';
 
 *Última atualização: 2026-11-27*
 *Este documento deve ser mantido atualizado a cada mudança significativa no projeto.*
+
+---
+
+## Atualizações Recentes - Mobile (2024-12-07)
+
+### Resumo das Mudanças
+
+Esta seção documenta as correções e melhorias críticas implementadas no app mobile (pasta `Mobile/`) para resolver problemas de UX, bugs de runtime e implementar funcionalidades completas de autenticação.
+
+---
+
+### 1. Login - Erros Inline + Fallback "Último Acesso"
+
+#### Problemas Resolvidos
+1. **Erros genéricos**: Toast único para qualquer erro de login (email inexistente, senha errada, etc.)
+2. **"Último acesso" falhava silenciosamente**: Credenciais salvas inválidas (conta excluída, senha alterada) não avisavam o usuário
+
+#### Soluções Implementadas
+
+**Arquivos alterados:**
+- `lib/features/auth/presentation/screens/login_screen.dart`
+- `lib/core/providers/auth_providers.dart`
+- `lib/core/services/auth_service.dart`
+
+**Mudanças principais:**
+
+1. **Erros de validação por campo (Inline Errors)**
+   ```dart
+   // _fieldErrors map armazena erros do backend por campo
+   final Map<String, String> _fieldErrors = {};
+
+   // Validator prioriza erro do backend
+   validator: (value) {
+     final backendError = _getFieldError('Email');
+     if (backendError != null) return backendError;
+     // ... validações locais
+   }
+
+   // onChanged limpa erro ao digitar
+   onChanged: (_) => _clearFieldError('Email'),
+   ```
+   - Email incorreto → "Email não encontrado" em vermelho sob o campo
+   - Senha incorreta → "Senha incorreta" em vermelho sob o campo
+   - Erros somem quando usuário começa a digitar
+
+2. **Fallback gracioso do "Último Acesso"**
+   ```dart
+   Future<void> _handleLastLogin() async {
+     // Tenta login com credenciais salvas
+     final success = await ref.read(authProvider.notifier).login(...);
+
+     if (!success && mounted) {
+       // Limpa credenciais inválidas
+       await AuthService.clearLastLogin();
+
+       // Esconde botão "Último acesso"
+       setState(() {
+         _hasLastLogin = false;
+         _lastLoginEmail = null;
+       });
+
+       // SnackBar amigável (amarelo, 4s)
+       ScaffoldMessenger.of(context).showSnackBar(
+         SnackBar(
+           content: Text('Sua sessão expirou ou a conta não existe mais. '
+                         'Por favor, digite seu email e senha para entrar.'),
+           backgroundColor: AppColors.warning,
+           duration: Duration(seconds: 4),
+         ),
+       );
+     }
+   }
+   ```
+   - Se login falha: limpa storage, esconde botão, avisa usuário para digitar credenciais
+
+---
+
+### 2. Registro - Formatação Automática de Telefone
+
+#### Problema
+Campo de telefone aceitava qualquer caractere, sem formatação visual, causando erros de validação no backend.
+
+#### Solução
+
+**Arquivo alterado:**
+- `lib/features/auth/presentation/screens/register_screen.dart`
+
+**Mudanças:**
+
+1. **Restrição a dígitos + Formatação automática `(XX) XXXXX-XXXX`**
+   ```dart
+   inputFormatters: [
+     FilteringTextInputFormatter.digitsOnly,  // Só números
+     _PhoneNumberFormatter(),                  // Formata visualmente
+   ],
+   ```
+
+2. **Classe `_PhoneNumberFormatter` (TextInputFormatter)**
+   ```dart
+   class _PhoneNumberFormatter extends TextInputFormatter {
+     @override
+     TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+       final digits = newValue.text.replaceAll(RegExp(r'[^0-9]'), '');
+       if (digits.length > 11) return oldValue; // Limite 11 dígitos
+
+       String formatted = '';
+       if (digits.length >= 2) {
+         formatted = '(${digits.substring(0, 2)}) ';
+         if (digits.length > 2) {
+           final rest = digits.substring(2);
+           if (rest.length <= 5) {
+             formatted += rest;
+           } else {
+             formatted += '${rest.substring(0, 5)}-${rest.substring(5)}';
+           }
+         }
+       } else if (digits.isNotEmpty) {
+         formatted = '($digits';
+       }
+       return TextEditingValue(text: formatted, selection: TextSelection.collapsed(offset: formatted.length));
+     }
+   }
+   ```
+   - Usuário digita só números: `11999999999`
+   - App formata automaticamente: `(11) 99999-9999`
+   - Envio para API: apenas dígitos (`replaceAll(RegExp(r'[^0-9]'), '')`)
+
+---
+
+### 3. Perfil - Exclusão Real de Conta com Confirmação
+
+#### Problema
+Botão "Excluir conta" era apenas placeholder (dialog sem ação real).
+
+#### Solução
+
+**Arquivos alterados:**
+- `lib/features/profile/presentation/screens/profile_screen.dart`
+- `lib/core/providers/auth_providers.dart`
+- `lib/data/repositories/auth_repository.dart` (impl. API)
+
+**Mudanças:**
+
+1. **AuthNotifier.deleteAccount()**
+   ```dart
+   Future<bool> deleteAccount() async {
+     state = const AsyncValue.loading();
+     try {
+       await _authRepository.deleteAccount(); // Chama API DELETE /api/v1/users/me
+       await AuthService.logout();            // Limpa token + user data
+       ref.read(currentUserProvider.notifier).clearUser();
+       state = const AsyncValue.data(null);
+       return true;
+     } on ValidationException catch (e, stackTrace) {
+       _lastValidationException = e;
+       state = AsyncValue.error(e, stackTrace);
+       return false;
+     } catch (e, stackTrace) {
+       state = AsyncValue.error(e, stackTrace);
+       return false;
+     }
+   }
+   ```
+
+2. **Dialog de confirmação com ação real**
+   ```dart
+   void _showDeleteAccountDialog(BuildContext context, WidgetRef ref) {
+     showDialog(
+       context: context,
+       builder: (dialogContext) => AlertDialog(
+         title: const Text('Excluir conta'),
+         content: const Text(
+           'Esta ação é irreversível. Todos os seus dados, '
+           'pedidos e endereços serão permanentemente removidos. '
+           'Tem certeza que deseja continuar?',
+         ),
+         actions: [
+           TextButton(onPressed: () => Navigator.pop(dialogContext), child: const Text('Cancelar')),
+           TextButton(
+             onPressed: () async {
+               Navigator.pop(dialogContext);
+               final success = await ref.read(authProvider.notifier).deleteAccount();
+               if (context.mounted) {
+                 if (success) {
+                   context.go(AppRoutes.login);
+                   ScaffoldMessenger.of(context).showSnackBar(
+                     const SnackBar(content: Text('Conta excluída com sucesso'), backgroundColor: AppColors.success),
+                   );
+                 } else {
+                   // Mostra erro
+                 }
+               }
+             },
+             style: TextButton.styleFrom(foregroundColor: AppColors.error),
+             child: const Text('Excluir permanentemente'),
+           ),
+         ],
+       ),
+     );
+   }
+   ```
+   - Confirmação clara com aviso de irreversibilidade
+   - Chama API real para excluir conta
+   - Sucesso: navega para login + SnackBar verde
+   - Falha: mostra erro do backend
+
+---
+
+### 4. Auth - Remoção de Auto-Login em Email Duplicado
+
+#### Problema
+Ao tentar cadastrar com email já existente, o app fazia login automático (comportamento indesejado).
+
+#### Solução
+
+**Arquivo alterado:**
+- `lib/core/providers/auth_providers.dart`
+
+**Mudança:**
+```dart
+// ANTES: register() fazia login automático se email já existisse
+// DEPOIS: register() retorna ValidationException com erro "Email já cadastrado"
+//         LoginScreen/RegisterScreen mostram erro inline no campo Email
+```
+- `AuthNotifier.register()` não faz mais login automático
+- Retorna `ValidationException` com `fieldErrors['Email'] = 'Email já cadastrado'`
+- UI mostra erro vermelho sob o campo Email ("Email já cadastrado")
+
+---
+
+### 5. Router - Redirect Guard para Rotas Protegidas
+
+#### Problema
+`redirect` no `GoRouter` estava comentado (TODO), permitindo acesso a rotas protegidas sem autenticação.
+
+#### Solução
+
+**Arquivo alterado:**
+- `lib/core/router/app_router.dart`
+
+**Implementação:**
+```dart
+final GoRouter router = GoRouter(
+  initialLocation: AppRoutes.login,
+  redirect: (context, state) async {
+    final authService = context.read<AuthService>();
+    final isLoggedIn = await authService.isLoggedIn(); // Verifica token no SecureStorage
+
+    final isLoggingIn = state.matchedLocation == AppRoutes.login;
+    final isRegistering = state.matchedLocation == AppRoutes.register;
+
+    // Não logado + tentando acessar rota protegida → Login
+    if (!isLoggedIn && !isLoggingIn && !isRegistering) {
+      return AppRoutes.login;
+    }
+
+    // Logado + tentando acessar login/register → Home
+    if (isLoggedIn && (isLoggingIn || isRegistering)) {
+      return AppRoutes.home;
+    }
+
+    return null; // Sem redirect
+  },
+  routes: [...],
+);
+```
+- Verifica `AuthService.isLoggedIn()` (token válido no SecureStorage)
+- Não autenticado → redireciona para `/login`
+- Autenticado em `/login` ou `/register` → redireciona para `/home`
+
+---
+
+### 6. Models - UserDto.addresses com @Default([]) para Null Safety
+
+#### Problema
+API retorna `"addresses": null` para usuários sem endereços, causando erro:
+```
+type 'Null' is not a subtype of type 'List<dynamic>'
+```
+
+#### Solução
+
+**Arquivo alterado:**
+- `lib/data/models/auth_models.dart`
+
+**Mudança:**
+```dart
+@freezed
+abstract class UserDto with _$UserDto {
+  const factory UserDto({
+    required String id,
+    required String name,
+    required String email,
+    required String phone,
+    required DateTime createdAt,
+    @Default([]) List<AddressDto> addresses,  // ← Era: required List<AddressDto> addresses
+  }) = _UserDto;
+
+  factory UserDto.fromJson(Map<String, dynamic> json) => _$UserDtoFromJson(json);
+}
+```
+- `@Default([])` faz o freezed converter `null` → `[]` automaticamente
+- Remove necessidade de `custom fromJson` ou `extension safeAddresses`
+- Build runner regenera `.g.dart` e `.freezed.dart` corretamente
+
+---
+
+### 7. Validação Backend - ValidationException Mapeia Erros por Campo
+
+#### Melhoria
+`ValidationException` agora parseia formato customizado da API (`success: false, errorMessage: "..."`) e mapeia para campos específicos.
+
+**Arquivo alterado:**
+- `lib/core/exceptions/validation_exception.dart`
+
+**Mapeamentos implementados:**
+| Mensagem API | Campo | Erro Exibido |
+|--------------|-------|--------------|
+| "email já cadastrado" | Email | "Email já cadastrado" |
+| "senha" | Password | "Senha inválida" |
+| "nome" | Name | "Nome inválido" |
+| "telefone" | Phone | "Telefone inválido" |
+| "confirmar" | ConfirmPassword | "Senhas não coincidem" |
+| demais | (genérico) | Mensagem original |
+
+---
+
+### Resumo dos Arquivos Modificados (2024-12-07)
+
+| Arquivo | Tipo de Mudança |
+|---------|-----------------|
+| `login_screen.dart` | Erros inline + fallback último acesso |
+| `register_screen.dart` | Phone formatter (digitsOnly + máscara) |
+| `profile_screen.dart` | DeleteAccount real + dialog confirmação |
+| `auth_providers.dart` | deleteAccount() + remove auto-login duplicado |
+| `app_router.dart` | Redirect guard implementado |
+| `auth_models.dart` | UserDto.addresses @Default([]) |
+| `validation_exception.dart` | Parse formato custom API + field mapping |
+| `auth_service.dart` | clearLastLogin(), isLoggedIn() |
+
+---
+
+### Build & Deploy
+
+**Status:** ✅ Compila sem erros
+```bash
+flutter analyze    # 0 errors
+flutter build apk --debug  # Sucesso
+```
+
+**Dispositivo testado:** Samsung SM-A235M (Android)
+
+---
+
+### Padrões Reforçados (Para Futuras Manutenções)
+
+| Situação | Padrão Aplicado |
+|----------|-----------------|
+| Erros de validação backend por campo | `_fieldErrors` map + `validator` prioriza backend + `onChanged` limpa |
+| Formatação de input com máscara | `TextInputFormatter` custom + `FilteringTextInputFormatter.digitsOnly` |
+| Ações destrutivas irreversíveis | Dialog confirmação explícita + ação real no backend |
+| Fallback de credenciais salvas | Limpa storage + esconde UI + SnackBar informativo (warning) |
+| Rotas protegidas | `GoRouter.redirect` async com `AuthService.isLoggedIn()` |
+| API retorna null para listas | `@Default([])` no freezed (não custom fromJson) |
+| Parse erro customizado API | `ValidationException` com mapeamento string → campo |
+
+---
+
+*Última atualização: 2024-12-07*

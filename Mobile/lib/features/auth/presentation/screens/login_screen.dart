@@ -7,7 +7,6 @@ import 'package:pizza/shared/widgets/custom_button.dart';
 import 'package:pizza/shared/widgets/custom_text_field.dart';
 import 'package:pizza/core/providers/auth_providers.dart';
 import 'package:pizza/core/services/auth_service.dart';
-import 'package:pizza/core/exceptions/validation_exception.dart';
 
 /// Tela de Login
 class LoginScreen extends ConsumerStatefulWidget {
@@ -125,12 +124,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
       await AuthService.clearLastLogin();
 
       // Atualiza UI para esconder botão "Último acesso"
+      if (!mounted) return;
       setState(() {
         _hasLastLogin = false;
         _lastLoginEmail = null;
       });
 
       // Mostra mensagem amigável
+      if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: const Text(

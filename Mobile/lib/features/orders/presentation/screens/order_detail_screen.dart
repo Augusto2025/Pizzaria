@@ -238,43 +238,6 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> with Sing
     return timelineEntry?.timestamp;
   }
 
-  String? _getTimelineNote(OrderDto order, int statusValue) {
-    final timelineEntry = order.timeline.where((t) => t.status.value == statusValue).firstOrNull;
-    return (timelineEntry?.note != null && timelineEntry!.note.isNotEmpty) ? timelineEntry.note : null;
-  }
-
-  Widget _buildTimelineNoteForStatus(OrderDto order, int statusValue) {
-    final note = _getTimelineNote(order, statusValue);
-    if (note == null) return const SizedBox.shrink();
-
-    return Padding(
-      padding: const EdgeInsets.only(top: 8, left: 40),
-      child: Container(
-        padding: const EdgeInsets.all(10),
-        decoration: BoxDecoration(
-          color: AppColors.surface,
-          borderRadius: BorderRadius.circular(8),
-          border: Border.all(color: AppColors.border),
-        ),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(Icons.info_outline, size: 14, color: AppColors.textSecondary),
-            const SizedBox(width: 8),
-            Expanded(
-              child: Text(
-                note,
-                style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
   Widget _buildOrderInfo(OrderDto order, DateFormat formatter) {
     return Card(
       child: Padding(
@@ -468,17 +431,17 @@ class _OrderDetailScreenState extends ConsumerState<OrderDetailScreen> with Sing
   void _showCancelDialog(BuildContext context, OrderDto order) {
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: Text('Cancelar pedido'),
         content: Text('Tem certeza que deseja cancelar?'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: Text('Cancelar'),
           ),
           TextButton(
             onPressed: () async {
-              Navigator.pop(context);
+              Navigator.pop(dialogContext);
               await ref.read(orderNotifierProvider.notifier).cancelOrder(order.id);
               if (mounted) {
                 context.pop(); // Go back to orders list

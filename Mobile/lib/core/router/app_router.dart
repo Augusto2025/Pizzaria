@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pizza/core/constants/app_routes.dart';
-import 'package:pizza/core/providers/auth_providers.dart';
-import 'package:pizza/core/providers/cart_providers.dart';
 import 'package:pizza/core/services/auth_service.dart';
 import 'package:pizza/features/auth/presentation/screens/login_screen.dart';
 import 'package:pizza/features/auth/presentation/screens/register_screen.dart';

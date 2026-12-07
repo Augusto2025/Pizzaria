@@ -8,7 +8,6 @@ import 'package:pizza/core/constants/app_strings.dart';
 import 'package:pizza/core/constants/app_routes.dart';
 import 'package:pizza/core/providers/auth_providers.dart';
 import 'package:pizza/data/models/auth_models.dart';
-import 'package:pizza/shared/widgets/custom_button.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Tela de Configurações
@@ -329,91 +328,74 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
 
   Widget _buildThemeSelector() {
     return Card(
-      child: Column(
-        children: [
-          RadioListTile<ThemeMode>(
-            title: const Text('Sistema'),
-            subtitle: const Text('Segue o tema do dispositivo'),
-            value: ThemeMode.system,
-            groupValue: _themeMode,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => _themeMode = value);
-                _saveStringSetting('theme_mode', value.name);
-              }
-            },
-            activeColor: AppColors.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          ),
-          const Divider(height: 1, indent: 16, endIndent: 16),
-          RadioListTile<ThemeMode>(
-            title: const Text('Claro'),
-            subtitle: const Text('Sempre usar tema claro'),
-            value: ThemeMode.light,
-            groupValue: _themeMode,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => _themeMode = value);
-                _saveStringSetting('theme_mode', value.name);
-              }
-            },
-            activeColor: AppColors.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          ),
-          const Divider(height: 1, indent: 16, endIndent: 16),
-          RadioListTile<ThemeMode>(
-            title: const Text('Escuro'),
-            subtitle: const Text('Sempre usar tema escuro'),
-            value: ThemeMode.dark,
-            groupValue: _themeMode,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => _themeMode = value);
-                _saveStringSetting('theme_mode', value.name);
-              }
-            },
-            activeColor: AppColors.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          ),
-        ],
+      child: RadioGroup<ThemeMode>(
+        groupValue: _themeMode,
+        onChanged: (value) {
+          if (value != null) {
+            setState(() => _themeMode = value);
+            _saveStringSetting('theme_mode', value.name);
+          }
+        },
+        child: Column(
+          children: [
+            RadioListTile<ThemeMode>(
+              title: const Text('Sistema'),
+              subtitle: const Text('Segue o tema do dispositivo'),
+              value: ThemeMode.system,
+              activeColor: AppColors.primary,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            RadioListTile<ThemeMode>(
+              title: const Text('Claro'),
+              subtitle: const Text('Sempre usar tema claro'),
+              value: ThemeMode.light,
+              activeColor: AppColors.primary,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            RadioListTile<ThemeMode>(
+              title: const Text('Escuro'),
+              subtitle: const Text('Sempre usar tema escuro'),
+              value: ThemeMode.dark,
+              activeColor: AppColors.primary,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ],
+        ),
       ),
     );
   }
 
   Widget _buildLanguageSelector() {
     return Card(
-      child: Column(
-        children: [
-          RadioListTile<String>(
-            title: const Text('Português (Brasil)'),
-            subtitle: const Text('pt_BR'),
-            value: 'pt_BR',
-            groupValue: _language,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => _language = value);
-                _saveStringSetting('language', value);
-              }
-            },
-            activeColor: AppColors.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          ),
-          const Divider(height: 1, indent: 16, endIndent: 16),
-          RadioListTile<String>(
-            title: const Text('English (US)'),
-            subtitle: const Text('en_US - Em desenvolvimento'),
-            value: 'en_US',
-            groupValue: _language,
-            onChanged: (value) {
-              if (value != null) {
-                setState(() => _language = value);
-                _saveStringSetting('language', value);
-              }
-            },
-            activeColor: AppColors.primary,
-            contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-          ),
-        ],
+      child: RadioGroup<String>(
+        groupValue: _language,
+        onChanged: (value) {
+          if (value != null) {
+            setState(() => _language = value);
+            _saveStringSetting('language', value);
+          }
+        },
+        child: Column(
+          children: [
+            RadioListTile<String>(
+              title: const Text('Português (Brasil)'),
+              subtitle: const Text('pt_BR'),
+              value: 'pt_BR',
+              activeColor: AppColors.primary,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+            const Divider(height: 1, indent: 16, endIndent: 16),
+            RadioListTile<String>(
+              title: const Text('English (US)'),
+              subtitle: const Text('en_US - Em desenvolvimento'),
+              value: 'en_US',
+              activeColor: AppColors.primary,
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+            ),
+          ],
+        ),
       ),
     );
   }

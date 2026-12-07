@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 import 'package:get_it/get_it.dart';
 import 'package:dio/dio.dart';
 import 'package:pretty_dio_logger/pretty_dio_logger.dart';
@@ -63,7 +65,7 @@ class RetryInterceptor extends Interceptor {
 
     if (options.shouldRetry(err, attempts)) {
       final delay = options.delayForAttempt(attempts);
-      print('🔄 [Retry] Tentativa ${attempts + 1}/${options.maxRetries} após ${delay.inSeconds}s - Erro: ${err.type}');
+      debugPrint('🔄 [Retry] Tentativa ${attempts + 1}/${options.maxRetries} após ${delay.inSeconds}s - Erro: ${err.type}');
 
       // Aguarda o delay
       await Future.delayed(delay);
@@ -84,7 +86,7 @@ class RetryInterceptor extends Interceptor {
 
     // Não deve retry ou esgotou tentativas
     if (attempts > 0) {
-      print('❌ [Retry] Esgotadas $attempts tentativas de retry');
+      debugPrint('❌ [Retry] Esgotadas $attempts tentativas de retry');
     }
     handler.next(err);
   }

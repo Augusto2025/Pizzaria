@@ -508,24 +508,6 @@
     // ========================================
     // NOTIFY BUTTON
     // ========================================
-
-    function initNotifyButton() {
-        const notifyBtn = $('#notify-btn');
-        if (!notifyBtn) return;
-
-        notifyBtn.addEventListener('click', () => {
-            const email = prompt('Digite seu email para ser notificado:');
-            if (email && email.includes('@')) {
-                // In a real app, this would send to a backend
-                console.log('Notify request for:', email);
-                showToast('Obrigado! Você será notificado quando os downloads estiverem disponíveis.', 'success');
-            } else if (email) {
-                showToast('Por favor, insira um email válido.', 'error');
-            }
-        });
-    }
-
-    // ========================================
     // PARALLAX EFFECT ON HERO (Subtle for illustration cards)
     // ========================================
 
@@ -597,7 +579,6 @@
         initSmoothScroll();
         initScrollAnimations();
         initDownloadButtons();
-        initNotifyButton();
         initParallax();
         initLazyLoad();
 

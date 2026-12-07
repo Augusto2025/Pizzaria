@@ -1187,17 +1187,6 @@ html.dark-mode .download {
     line-height: 1.6;
 }
 
-/* Download Notify */
-.download__notify {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-xl);
-}
-
-.download__notify .btn {
-    min-width: 280px;
-}
-
 /* Tech Section */
 .tech {
     padding: var(--space-4xl) 0;

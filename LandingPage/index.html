@@ -277,7 +277,7 @@
                 <header class="section-header">
                     <span class="section-header__tag">Download</span>
                     <h2 class="section-header__title">Baixe as plataformas</h2>
-                    <p class="section-header__description">Escolha a plataforma ideal para sua necessidade. <strong>Botoes de download sao demonstrativos</strong> - aguardando build final.</p>
+                    <p class="section-header__description">Escolha a plataforma ideal para sua necessidade. Builds disponiveis via GitHub Releases.</p>
                 </header>
                 <div class="download__grid">
                     <article class="download-card">
@@ -293,15 +293,15 @@
                         <div class="download-card__info">
                             <div class="download-card__spec">
                                 <span class="download-card__spec-label">Plataforma</span>
-                                <span class="download-card__spec-value">Android 8+ / iOS 13+</span>
+                                <span class="download-card__spec-value">Android 8.0+ (APK)</span>
                             </div>
                             <div class="download-card__spec">
-                                <span class="download-card__spec-label">Tamanho estimado</span>
-                                <span class="download-card__spec-value">~25 MB</span>
+                                <span class="download-card__spec-label">Tamanho</span>
+                                <span class="download-card__spec-value">~61 MB</span>
                             </div>
                             <div class="download-card__spec">
                                 <span class="download-card__spec-label">Versao</span>
-                                <span class="download-card__spec-value">1.0.0 (Beta)</span>
+                                <span class="download-card__spec-value">1.0.0 (Debug)</span>
                             </div>
                         </div>
                         <ul class="download-card__features">
@@ -311,17 +311,16 @@
                             <li>Modo escuro/claro</li>
                         </ul>
                         <div class="download-card__actions">
-                            <button class="btn btn--primary btn--large download-btn" data-platform="mobile" disabled>
+                            <a href="https://github.com/Augusto2025/Pizzaria/releases/download/mobile-v1.0.0/PizzariaMobile-v1.0.0.zip" class="btn btn--primary btn--large" download>
                                 <span class="btn__icon" aria-hidden="true"></span>
-                                <span>Baixar APK / IPA</span>
-                                <span class="btn__badge">Indisponivel</span>
-                            </button>
+                                <span>Baixar APK (ZIP)</span>
+                            </a>
                             <button class="btn btn--ghost download-btn" data-action="qr" data-platform="mobile">
                                 <span class="btn__icon" aria-hidden="true"></span>
                                 Escanear QR Code
                             </button>
                         </div>
-                        <p class="download-card__note">Builds de producao serao disponibilizados nas lojas oficiais (Play Store / App Store) e via distribuicao enterprise.</p>
+                        <p class="download-card__note">Nota: Este e um build de debug. Para producao, aguarde build de release assinada para Play Store. iOS requer build separado no macOS.</p>
                     </article>
                     <article class="download-card">
                         <div class="download-card__header">
@@ -339,12 +338,12 @@
                                 <span class="download-card__spec-value">Windows 10/11 (x64)</span>
                             </div>
                             <div class="download-card__spec">
-                                <span class="download-card__spec-label">Tamanho estimado</span>
-                                <span class="download-card__spec-value">~80 MB</span>
+                                <span class="download-card__spec-label">Tamanho</span>
+                                <span class="download-card__spec-value">~75 MB</span>
                             </div>
                             <div class="download-card__spec">
                                 <span class="download-card__spec-label">Versao</span>
-                                <span class="download-card__spec-value">1.0.0 (Beta)</span>
+                                <span class="download-card__spec-value">1.0.0 (Release)</span>
                             </div>
                         </div>
                         <ul class="download-card__features">
@@ -354,17 +353,16 @@
                             <li>Impressao de comanda/cozinha</li>
                         </ul>
                         <div class="download-card__actions">
-                            <button class="btn btn--primary btn--large download-btn" data-platform="desktop" disabled>
+                            <a href="https://github.com/Augusto2025/Pizzaria/releases/download/desktop-v1.0.0/PizzariaDesktop-v1.0.0.zip" class="btn btn--primary btn--large" download>
                                 <span class="btn__icon" aria-hidden="true"></span>
-                                <span>Baixar Instalador .exe</span>
-                                <span class="btn__badge">Indisponivel</span>
-                            </button>
-                            <button class="btn btn--ghost download-btn" data-action="github" data-platform="desktop">
+                                <span>Baixar Windows (ZIP)</span>
+                            </a>
+                            <a href="https://github.com/Augusto2025/Pizzaria/releases/tag/desktop-v1.0.0" class="btn btn--ghost" target="_blank" rel="noopener">
                                 <span class="btn__icon" aria-hidden="true"></span>
                                 Ver no GitHub
-                            </button>
+                            </a>
                         </div>
-                        <p class="download-card__note">Requer .NET 11 Runtime (incluido no instalador). PostgreSQL local ou remoto configuravel.</p>
+                        <p class="download-card__note">Executavel auto-contido (single-file). Inclui .NET 11 Runtime. Configure o .env com sua connection string PostgreSQL.</p>
                     </article>
                 </div>
                 <div class="download__notify">

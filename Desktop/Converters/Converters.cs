@@ -321,3 +321,29 @@ public class CategoryForegroundMultiConverter : IMultiValueConverter
         throw new NotImplementedException();
     }
 }
+
+/// <summary>
+/// Converter para verificar se uma página de navegação está ativa.
+/// Usado no sidebar para destacar o botão da tela atual.
+/// Parâmetro (parameter): string com o nome da página (ex: "Home", "Menu", "Cart", "Orders", "Profile")
+/// Retorna: true se a página atual corresponde ao parâmetro
+/// </summary>
+public class NavPageActiveConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        // value = CurrentNavPage (NavPage enum do MainViewModel)
+        // parameter = string com o nome da página esperada (ex: "Home", "Menu")
+
+        if (value is ViewModels.NavPage currentPage && parameter is string expectedPage)
+        {
+            return currentPage.ToString().Equals(expectedPage, StringComparison.OrdinalIgnoreCase);
+        }
+        return false;
+    }
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+    {
+        throw new NotImplementedException();
+    }
+}

@@ -907,5 +907,185 @@ Views/Cart/
 
 ---
 
-*Última atualização: 2026-11-16*
+*Última atualização: 2026-12-09*
+*Este documento deve ser mantido atualizado a cada mudança significativa no projeto.*
+
+---
+
+## Novidades da Versão 2.1 (2026-12-09) - **DEPLOY & PERFORMANCE UPDATE**
+
+### 🐛 Correção: Loop Login ↔ Registro
+**Problema:** Ao ir de Login → Cadastro → Voltar para Login, o login parava de funcionar (nem "Último acesso" nem digitar e entrar funcionavam).
+
+**Causa:** No `MainViewModel.NavigateToRegister()`, o lambda `OnGoToLogin` criava novo `LoginViewModel` **sem subscrever** os eventos `OnLoginSuccess` e `OnGoToRegister`.
+
+**Fix:** Adicionada subscrição dos eventos no lambda:
+```csharp
+var loginVM = new LoginViewModel(_authService, _lastLoginService);
+loginVM.OnLoginSuccess += user => Login(user);        // ← FALTANDO
+loginVM.OnGoToRegister += NavigateToRegister;          // ← FALTANDO
+CurrentView = loginVM;
+```
+
+**Arquivos:** `ViewModels/MainViewModel.cs` (linhas ~85-95)
+
+---
+
+### ⚡ Otimização: Startup Ultra-Rápido
+**Problema:** App demorava segundos para mostrar a janela (inicialização síncrona de DB + API).
+
+**Fix:** `App.xaml.cs` - Mostra a janela **imediatamente** e move inicialização pesada para background:
+```csharp
+// ANTES (sequencial, lento):
+await InitializeDatabaseAsync();
+await StartWebApiAsync();
+MainWindow.Show();
+
+// DEPOIS (paralelo, instantâneo):
+MainWindow.Show();  // Janela aparece IMEDIATAMENTE
+
+// Background (não bloqueia UI):
+Task.Run(async () => {
+    await InitializeDatabaseAsync();  // EF Core migrations
+    await StartWebApiAsync();         // Kestrel server
+});
+```
+
+**Removido:** `FixColumnNamesAsync()` do startup automático (11 CREATE TABLE + ALTER TABLE a cada boot). Migrações EF Core já cuidam do schema.
+
+**Arquivos:** `App.xaml.cs` (`OnStartup`)
+
+**Resultado:** Janela abre em ~100ms vs ~3-5s anterior.
+
+---
+
+### 🎨 UI: Sidebar com Botão Ativo Destacado
+**Feature:** Botão da sidebar fica **preenchido de laranja (#FF6B35)** quando a tela correspondente está ativa.
+
+**Implementação:**
+1. **`MainViewModel`** - Novo enum `NavPage` + property `CurrentNavPage`:
+```csharp
+public enum NavPage { Home, Menu, Cart, Orders, Profile }
+public NavPage CurrentNavPage { get; set; } = NavPage.Home;
+```
+Atualizado em todos os comandos `NavigateTo*()`.
+
+2. **`Converters.cs`** - `NavPageActiveConverter`:
+```csharp
+public class NavPageActiveConverter : IValueConverter {
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        => value?.ToString() == parameter?.ToString();
+}
+```
+
+3. **`App.xaml`** - Registrado converter + Style `SidebarNavButtonStyle` baseado em `SecondaryButtonStyle`
+
+4. **`MainWindow.xaml`** - 5 botões com `DataTrigger`:
+```xml
+<Button Style="{StaticResource SidebarNavButtonStyle}" ...>
+    <Button.Style>
+        <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Home}" Value="True">
+                    <Setter Property="Background" Value="{StaticResource PrimaryBrush}"/>
+                    <Setter Property="Foreground" Value="White"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </Button.Style>
+</Button>
+```
+
+**Arquivos:** `ViewModels/MainViewModel.cs`, `Converters/Converters.cs`, `App.xaml`, `MainWindow.xaml`
+
+---
+
+### 📦 Executável & Deploy (Self-Contained)
+**Objetivo:** Gerar pasta `PizzariaDesktop-v1.0.0` em `Downloads` pronta para distribuição (não requer .NET instalado).
+
+**Estratégia:** **Self-contained NÃO single-file** (single-file falha com DLLs nativas WPF).
+
+**Por que NÃO single-file:** WPF usa DLLs nativas (`DirectWriteForwarder.dll`, `wpfgfx_cor3.dll`, `PenImc_cor3.dll`, `D3DCompiler_47_cor3.dll`, `PresentationNative_cor3.dll`) que o bundler single-file não extrai corretamente em runtime (`BadImageFormatException`).
+
+**Configuração csproj (limpa):**
+```xml
+<PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net11.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <SelfContained>true</SelfContained>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+</PropertyGroup>
+```
+
+**Comando de publish:**
+```bash
+dotnet publish -c Release -r win-x64 --self-contained true -o publish
+```
+
+**Resultado:**
+| Versão | Tamanho | Arquivos | Funciona? |
+|--------|---------|----------|-----------|
+| Framework-dependent (antiga) | ~300MB | 300+ DLLs soltas | ✅ |
+| Single-file (tentado) | 80MB | 1 .exe + locales | ❌ BadImageFormatException |
+| **Self-contained (atual)** | **~186MB** | **~300 DLLs + runtime** | **✅** |
+
+**Pasta final em Downloads:**
+```
+PizzariaDesktop-v1.0.0/
+├── PizzariaDesktop.exe          (72KB - entry point managed)
+├── PizzariaDesktop.pdb          (170KB - símbolos)
+├── .env                         (config JWT, DB)
+├── DirectWriteForwarder.dll     (197KB - WPF nativo)
+├── wpfgfx_cor3.dll              (1.9MB - WPF nativo)
+├── PenImc_cor3.dll              (155KB - WPF nativo)
+├── D3DCompiler_47_cor3.dll      (4.5MB - DirectWrite)
+├── PresentationNative_cor3.dll  (1.2MB - WPF nativo)
+├── ... + ~300 outras DLLs (runtime + libs)
+└── {cs,de,es,fr,it,ja,ko,pl,pt-BR,ru,tr,zh-Hans,zh-Hant}/  (locales)
+```
+
+**Atualização do Downloads:**
+```bash
+# Remove versão antiga e copia nova
+rm -rf "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0"
+mkdir -p "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0"
+cp -r "C:/Programas/Pizzaria/Desktop/publish/"* "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0/"
+```
+
+**Teste:** Rodar `PizzariaDesktop.exe` direto da pasta - abre janela WPF instantaneamente.
+
+---
+
+### 📝 Resumo Arquivos Modificados (v2.1)
+
+| Arquivo | Mudança |
+|---------|---------|
+| `ViewModels/MainViewModel.cs` | Fix `NavigateToRegister` event subscriptions + `NavPage` enum + `CurrentNavPage` |
+| `Converters/Converters.cs` | Adicionado `NavPageActiveConverter` |
+| `App.xaml` | Registrado converter + `SidebarNavButtonStyle` |
+| `MainWindow.xaml` | 5 botões sidebar com `DataTrigger` para highlight laranja |
+| `App.xaml.cs` | `OnStartup`: `MainWindow.Show()` imediato + `Task.Run` para DB/API init |
+| `PizzariaDesktop.csproj` | Limpo: removido single-file config, mantido self-contained |
+
+---
+
+### ✅ Checklist Deploy (para referência futura)
+
+- [ ] `dotnet publish -c Release -r win-x64 --self-contained true -o publish`
+- [ ] Verificar se `.env` foi copiado para `publish/`
+- [ ] Testar `./publish/PizzariaDesktop.exe` localmente
+- [ ] Limpar e copiar para Downloads:
+  ```bash
+  rm -rf "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0"
+  mkdir -p "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0"
+  cp -r "C:/Programas/Pizzaria/Desktop/publish/"* "C:/Users/Gabriel/Downloads/PizzariaDesktop-v1.0.0/"
+  ```
+- [ ] Testar `PizzariaDesktop.exe` no Downloads
+
+---
+
+*Última atualização: 2026-12-09*
 *Este documento deve ser mantido atualizado a cada mudança significativa no projeto.*

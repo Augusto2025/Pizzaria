@@ -1,5 +1,7 @@
 # Pizzaria Delivery App - Documentação do Projeto
 
+> **Nota:** Este documento cobre o app **Mobile (Flutter)**. Para o app **Desktop (WPF/C#)**, veja [`Desktop/DESKTOP_PROJECT_DOCS.md`](Desktop/DESKTOP_PROJECT_DOCS.md).
+
 ## Visão Geral
 Sistema de delivery para pizzaria onde clientes fazem pedidos pelo app e acompanham o status em tempo real, evitando filas de espera.
 

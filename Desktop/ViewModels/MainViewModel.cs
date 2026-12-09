@@ -11,11 +11,25 @@ using System.Linq;
 using Microsoft.Extensions.DependencyInjection;
 using PizzariaDesktop.Data.Repositories;
 
+/// <summary>
+/// Enum para identificar qual página de navegação está ativa
+/// </summary>
+public enum NavPage
+{
+    None,
+    Home,
+    Menu,
+    Cart,
+    Orders,
+    Profile
+}
+
 public class MainViewModel : BaseViewModel
 {
     private BaseViewModel? _currentView;
     private bool _isLoggedIn = false;
     private User? _currentUser;
+    private NavPage _currentNavPage = NavPage.None;
 
     public BaseViewModel CurrentView
     {
@@ -33,6 +47,15 @@ public class MainViewModel : BaseViewModel
     {
         get => _currentUser;
         set => SetProperty(ref _currentUser, value);
+    }
+
+    /// <summary>
+    /// Página de navegação atualmente ativa (para destacar botão no sidebar)
+    /// </summary>
+    public NavPage CurrentNavPage
+    {
+        get => _currentNavPage;
+        set => SetProperty(ref _currentNavPage, value);
     }
 
     public ObservableCollection<CartItem> CartItems { get; } = new();
@@ -94,7 +117,13 @@ public class MainViewModel : BaseViewModel
     {
         var registerVM = CreateRegisterViewModel();
         registerVM.OnRegisterSuccess += user => Login(user);
-        registerVM.OnGoToLogin += () => CurrentView = CreateLoginViewModel();
+        registerVM.OnGoToLogin += () =>
+        {
+            var loginVM = CreateLoginViewModel();
+            loginVM.OnLoginSuccess += user => Login(user);
+            loginVM.OnGoToRegister += NavigateToRegister;
+            CurrentView = loginVM;
+        };
         CurrentView = registerVM;
     }
 
@@ -109,7 +138,7 @@ public class MainViewModel : BaseViewModel
         IsLoggedIn = true;
         await LoadCartFromDatabaseAsync();
         await LoadUserAddressesAsync();
-        NavigateTo(new HomeViewModel(this));
+        NavigateToHome(); // Usa o método que define CurrentNavPage
     }
 
     public async Task LoadUserAddressesAsync()
@@ -189,6 +218,7 @@ public class MainViewModel : BaseViewModel
 
         CurrentUser = null;
         IsLoggedIn = false;
+        CurrentNavPage = NavPage.None; // Reseta navegação ativa
 
         // Create and configure LoginViewModel with event subscriptions (same as constructor)
         var loginVM = CreateLoginViewModel();
@@ -197,11 +227,35 @@ public class MainViewModel : BaseViewModel
         NavigateTo(loginVM);
     }
 
-    public void NavigateToHome() => NavigateTo(new HomeViewModel(this));
-    public void NavigateToMenu() => NavigateTo(new MenuViewModel(this));
-    public void NavigateToCart() => NavigateTo(new CartViewModel(this));
-    public void NavigateToOrders() => NavigateTo(new OrdersViewModel(this));
-    public void NavigateToProfile() => NavigateTo(new ProfileViewModel(this));
+    public void NavigateToHome()
+    {
+        CurrentNavPage = NavPage.Home;
+        NavigateTo(new HomeViewModel(this));
+    }
+
+    public void NavigateToMenu()
+    {
+        CurrentNavPage = NavPage.Menu;
+        NavigateTo(new MenuViewModel(this));
+    }
+
+    public void NavigateToCart()
+    {
+        CurrentNavPage = NavPage.Cart;
+        NavigateTo(new CartViewModel(this));
+    }
+
+    public void NavigateToOrders()
+    {
+        CurrentNavPage = NavPage.Orders;
+        NavigateTo(new OrdersViewModel(this));
+    }
+
+    public void NavigateToProfile()
+    {
+        CurrentNavPage = NavPage.Profile;
+        NavigateTo(new ProfileViewModel(this));
+    }
 
     public async void AddToCart(Product product, int quantity = 1)
     {

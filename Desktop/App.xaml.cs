@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Data;
 using System.Windows.Media;
+using System.Windows.Threading;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.EntityFrameworkCore;
@@ -24,38 +25,57 @@ namespace PizzariaDesktop
         public static IServiceProvider Services { get; private set; } = null!;
         public static IConfiguration Configuration { get; private set; } = null!;
 
-        protected override async void OnStartup(StartupEventArgs e)
+        protected override void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
-            // Configuração
+            // 1. Configuração MÍNIMA primeiro (rápido)
             Configuration = BuildConfiguration();
 
-            // Configura serviços
+            // 2. Configura serviços (rápido, sem DB)
             var serviceCollection = new ServiceCollection();
             serviceCollection.AddPizzariaServices(Configuration);
             Services = serviceCollection.BuildServiceProvider();
 
-            // Inicializa ServiceLocator
+            // 3. Inicializa ServiceLocator
             ServiceLocator.Initialize(Services);
 
-            // Inicia API Web em background thread para o mobile
-            _ = Task.Run(() => StartWebApiAsync(Services, Configuration));
-
-            // Inicializa banco de dados
-            await InitializeDatabaseAsync();
-
-            // Carrega recursos e conversores
+            // 4. Carrega recursos e conversores
             InitializeComponent();
 
-            // Cria e mostra a MainWindow DEPOIS dos serviços estarem prontos
+            // 5. MOSTRA A JANELA IMEDIATAMENTE (UI responsiva)
             var mainWindow = new MainWindow();
             mainWindow.Show();
 
-            // Global exception handlers
+            // 6. Global exception handlers
             this.DispatcherUnhandledException += App_DispatcherUnhandledException;
             AppDomain.CurrentDomain.UnhandledException += CurrentDomain_UnhandledException;
             TaskScheduler.UnobservedTaskException += TaskScheduler_UnobservedTaskException;
+
+            // 7. Inicialização PESADA em background (não bloqueia UI)
+            _ = Task.Run(async () =>
+            {
+                try
+                {
+                    // Inicializa banco de dados (migrações, etc.)
+                    await InitializeDatabaseAsync();
+
+                    // Inicia API Web em background thread para o mobile (opcional)
+                    await StartWebApiAsync(Services, Configuration);
+                }
+                catch (Exception ex)
+                {
+                    System.Diagnostics.Debug.WriteLine($"Background initialization error: {ex.Message}");
+                    System.Diagnostics.Debug.WriteLine(ex.StackTrace);
+
+                    // Mostra erro na UI thread se crítico
+                    Application.Current.Dispatcher.Invoke(() =>
+                    {
+                        MessageBox.Show($"Erro na inicialização em segundo plano: {ex.Message}", "Aviso",
+                            MessageBoxButton.OK, MessageBoxImage.Warning);
+                    });
+                }
+            });
         }
 
         private void App_DispatcherUnhandledException(object sender, System.Windows.Threading.DispatcherUnhandledExceptionEventArgs e)
@@ -150,13 +170,19 @@ namespace PizzariaDesktop
             }
             catch (Exception ex)
             {
-                MessageBox.Show($"Erro ao inicializar banco de dados: {ex.Message}", "Erro",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
+                // Log error but don't crash the app - show message in UI thread
+                System.Diagnostics.Debug.WriteLine($"Database init error: {ex.Message}");
+                Application.Current.Dispatcher.Invoke(() =>
+                {
+                    MessageBox.Show($"Erro ao inicializar banco de dados: {ex.Message}", "Erro",
+                        MessageBoxButton.OK, MessageBoxImage.Error);
+                });
                 return;
             }
 
-            // Fix column names to snake_case if needed - SEMPRE roda
-            await FixColumnNamesAsync(dbContext);
+            // NOTA: FixColumnNamesAsync() REMOVIDO do startup automático.
+            // As migrações EF Core já cuidam do schema.
+            // Se precisar rodar fix manual, chame via menu de debug ou comando específico.
         }
 
         // Inicia a Web API ASP.NET Core em background

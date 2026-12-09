@@ -49,33 +49,54 @@
                 <!-- Navigation Items -->
                 <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Padding="8,16">
                     <StackPanel>
-                        <Button Style="{StaticResource SecondaryButtonStyle}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="16,14" Margin="0,0,0,8"
-                                Command="{Binding NavigateToHomeCommand}"
-                                ToolTip="Início">
+                        <Button Command="{Binding NavigateToHomeCommand}" ToolTip="Início">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Home}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🏠" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="Início" Style="{StaticResource BodyStyle}" Foreground="{StaticResource TextPrimaryBrush}" />
                             </StackPanel>
                         </Button>
 
-                        <Button Style="{StaticResource SecondaryButtonStyle}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="16,14" Margin="0,0,0,8"
-                                Command="{Binding NavigateToMenuCommand}"
-                                ToolTip="Cardápio">
+                        <Button Command="{Binding NavigateToMenuCommand}" ToolTip="Cardápio">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Menu}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🍕" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="Cardápio" Style="{StaticResource BodyStyle}" Foreground="{StaticResource TextPrimaryBrush}" />
                             </StackPanel>
                         </Button>
 
-                        <Button Style="{StaticResource SecondaryButtonStyle}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="16,14" Margin="0,0,0,8"
-                                Command="{Binding NavigateToCartCommand}"
-                                ToolTip="Carrinho">
+                        <Button Command="{Binding NavigateToCartCommand}" ToolTip="Carrinho">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Cart}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="🛒" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="Carrinho" Style="{StaticResource BodyStyle}" Foreground="{StaticResource TextPrimaryBrush}" />
@@ -85,22 +106,36 @@
                             </StackPanel>
                         </Button>
 
-                        <Button Style="{StaticResource SecondaryButtonStyle}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="16,14" Margin="0,0,0,8"
-                                Command="{Binding NavigateToOrdersCommand}"
-                                ToolTip="Meus Pedidos">
+                        <Button Command="{Binding NavigateToOrdersCommand}" ToolTip="Meus Pedidos">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Orders}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="📦" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="Meus Pedidos" Style="{StaticResource BodyStyle}" Foreground="{StaticResource TextPrimaryBrush}" />
                             </StackPanel>
                         </Button>
 
-                        <Button Style="{StaticResource SecondaryButtonStyle}"
-                                HorizontalAlignment="Stretch" HorizontalContentAlignment="Left"
-                                Padding="16,14" Margin="0,0,0,8"
-                                Command="{Binding NavigateToProfileCommand}"
-                                ToolTip="Perfil">
+                        <Button Command="{Binding NavigateToProfileCommand}" ToolTip="Perfil">
+                            <Button.Style>
+                                <Style TargetType="Button" BasedOn="{StaticResource SidebarNavButtonStyle}">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding CurrentNavPage, Converter={StaticResource NavPageActiveConverter}, ConverterParameter=Profile}" Value="True">
+                                            <Setter Property="Background" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="BorderBrush" Value="{StaticResource PrimaryBrush}" />
+                                            <Setter Property="Foreground" Value="White" />
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Button.Style>
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="👤" FontSize="20" VerticalAlignment="Center" Margin="0,0,12,0" />
                                 <TextBlock Text="Perfil" Style="{StaticResource BodyStyle}" Foreground="{StaticResource TextPrimaryBrush}" />
